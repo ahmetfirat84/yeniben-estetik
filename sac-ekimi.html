@@ -260,11 +260,9 @@ body {
   text-decoration: none; color: var(--ink); transition: all 220ms ease;
 }
 .exp-row:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.exp-av {
-  width: 46px; height: 46px; border-radius: 50%;
-  background: linear-gradient(135deg, var(--expert), #4A6B93); color: #fff;
-  display: inline-flex; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-weight: 500; font-size: 17px; flex-shrink: 0;
+.exp-photo {
+  width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
+  background: var(--expert-soft); flex-shrink: 0;
 }
 .exp-main { flex: 1; min-width: 0; }
 .exp-name {
@@ -277,9 +275,12 @@ body {
   background: var(--verified-soft); padding: 3px 7px; border-radius: 4px;
   font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; margin-top: 5px;
 }
-.exp-rating { text-align: right; font-size: 12px; color: var(--ink); flex-shrink: 0; }
-.exp-rating .stars { color: var(--peach); font-size: 10px; letter-spacing: 1px; display: block; margin-bottom: 2px; }
-.exp-rating .src { font-size: 9px; color: var(--muted); display: block; margin-top: 2px; letter-spacing: .2px; }
+.exp-rating { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+.grate { display: inline-flex; align-items: center; gap: 4px; }
+.g-logo { width: 14px; height: 14px; }
+.exp-rating b { font-size: 13px; color: var(--ink); font-weight: 600; }
+.exp-rating .stars { color: var(--peach); font-size: 10px; letter-spacing: 1px; }
+.exp-rating .glabel { font-size: 9px; color: var(--muted); letter-spacing: 0.2px; }
 
 /* ŞEFFAFLIK NOTU */
 .note {
@@ -339,6 +340,15 @@ body {
   <span style="font-size: 10px; letter-spacing: 1px; opacity: 0.7;">2 / 6</span>
 </div>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-logo" viewBox="0 0 24 24">
+    <path fill="#4285F4" d="M23.5 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.55-5.17 3.55-8.87z"/>
+    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.11 0-5.75-2.1-6.69-4.92H1.29v3.09A11.99 11.99 0 0 0 12 24z"/>
+    <path fill="#FBBC05" d="M5.31 14.32c-.24-.72-.38-1.49-.38-2.32s.14-1.6.38-2.32V6.59H1.29A11.99 11.99 0 0 0 0 12c0 1.94.47 3.77 1.29 5.41l4.02-3.09z"/>
+    <path fill="#EA4335" d="M12 4.76c1.76 0 3.33.61 4.57 1.79l3.43-3.43C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.29 6.59l4.02 3.09C6.25 6.86 8.89 4.76 12 4.76z"/>
+  </symbol>
+</svg>
+
 <div class="frame">
 
   <!-- SHELL -->
@@ -375,7 +385,7 @@ body {
     <div class="info-strip">
       <div class="info-item"><div class="info-val">6-8 saat</div><div class="info-lbl">Süre</div></div>
       <div class="info-item"><div class="info-val">2.000–4.500</div><div class="info-lbl">Greft</div></div>
-      <div class="info-item"><div class="info-val">€2.550'den</div><div class="info-lbl">Fiyat</div></div>
+      <div class="info-item"><div class="info-val">120.000₺'den</div><div class="info-lbl">Fiyat</div></div>
     </div>
 
     <!-- KİMLER İÇİN UYGUN -->
@@ -436,46 +446,49 @@ body {
     </div>
 
     <a class="exp-row" href="#">
-      <div class="exp-av">EC</div>
+      <img class="exp-photo" src="assets/cinik.jpg" alt="Dr. Emrah Cinik" loading="lazy" width="52" height="52">
       <div class="exp-main">
         <div class="exp-name">Dr. Emrah Cinik</div>
         <div class="exp-meta">Cinik Hospital · İstanbul · 20+ yıl</div>
         <div class="exp-verify">✓ Doğrulanmış</div>
       </div>
       <div class="exp-rating">
-        <span class="stars">★★★★★</span>4.9
-        <span class="src">1.673 · RealSelf</span>
+        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.9</b></div>
+        <span class="stars">★★★★★</span>
+        <span class="glabel">Google</span>
       </div>
     </a>
 
     <a class="exp-row" href="#">
-      <div class="exp-av">SA</div>
+      <img class="exp-photo" src="assets/aygin.jpg" alt="Dr. Serkan Aygın" loading="lazy" width="52" height="52">
       <div class="exp-main">
         <div class="exp-name">Dr. Serkan Aygın</div>
         <div class="exp-meta">Serkan Aygın Clinic · İstanbul · Dermatoloji</div>
         <div class="exp-verify">✓ Doğrulanmış</div>
       </div>
       <div class="exp-rating">
-        <span class="stars">★★★★★</span>4.9
-        <span class="src">6.281 · Dr.Visor</span>
+        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.8</b></div>
+        <span class="stars">★★★★★</span>
+        <span class="glabel">Google</span>
       </div>
     </a>
 
     <a class="exp-row" href="#">
-      <div class="exp-av">LA</div>
+      <img class="exp-photo" src="assets/acar.jpg" alt="Dr. Levent Acar" loading="lazy" width="52" height="52">
       <div class="exp-main">
         <div class="exp-name">Dr. Levent Acar</div>
         <div class="exp-meta">Cosmedica · İstanbul, Şişli · 20.000+ işlem</div>
         <div class="exp-verify">✓ Doğrulanmış</div>
       </div>
       <div class="exp-rating">
-        <span class="stars">★★★★☆</span>4.8
-        <span class="src">Trustpilot</span>
+        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.9</b></div>
+        <span class="stars">★★★★★</span>
+        <span class="glabel">Google</span>
       </div>
     </a>
 
     <p class="note">
-      <b>★ puanlar</b> bağımsız platformlardan (Trustpilot · RealSelf · Dr.Visor) derlenir; birebir aynı ölçek değildir — kaynağı görmek için uzmana dokun.
+      <b>★ puanlar Google değerlendirmelerinden</b> alınır — tek, tanıdık bir referans.
       Yeniben'de listelenen klinikler <b>kayıtlı/faturalı ödeme</b> ilkesiyle çalışır; "nakit indirimi / faturasız" baskısı bir risk sinyalidir.
     </p>
 
