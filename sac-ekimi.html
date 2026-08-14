@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>yeniben; estetik — saç ekimi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Kaan MVP DNA — birebir alındı */
+  --bg: #f6efe9;
+  --surface: #ffffff;
+  --surface-2: #fbf5f0;
+  --ink: #241a16;
+  --muted: #8a7a72;
+  --line: #efe2da;
+  --shadow: 0 1px 2px rgba(60,30,20,.05), 0 6px 20px rgba(60,30,20,.07);
+  --shadow-md: 0 4px 12px rgba(60,30,20,.08), 0 12px 32px rgba(60,30,20,.10);
+  --radius: 16px;
+  --radius-sm: 11px;
+  --pad: 18px;
+  --frame-w: 430px;
+
+  --peach: #ffa489;
+  --peach-deep: #e5937b;
+  --peach-soft: #fdeae4;
+  --peach-mist: #fff5f0;
+
+  --accent: #006548;
+  --accent-soft: #e2f0e9;
+  --accent-mist: #f0f7f3;
+
+  --expert: #1E3A5F;
+  --expert-soft: #e6ecf3;
+
+  --verified: #006548;
+  --verified-soft: #e2f0e9;
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+
+body {
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.frame {
+  max-width: var(--frame-w);
+  margin: 0 auto;
+  background: var(--bg);
+  min-height: 100vh;
+  position: relative;
+  padding-bottom: 40px;
+}
+
+@media (min-width: 900px) {
+  body { background: linear-gradient(180deg, #ebe0d5 0%, #f6efe9 50%, #ebe0d5 100%); }
+  .frame {
+    box-shadow: 0 0 60px -10px rgba(60,30,20,.15);
+    margin-top: 20px;
+    margin-bottom: 20px;
+    min-height: calc(100vh - 40px);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+}
+
+/* SHELL */
+.shell {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--bg);
+  padding: 14px var(--pad);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.shell-logo {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 22px;
+  color: var(--peach);
+  line-height: 1;
+  letter-spacing: -0.5px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 3px;
+  text-decoration: none;
+}
+.shell-logo .semi { font-style: italic; font-size: 26px; transform: translateY(3px); font-weight: 600; }
+.vertical-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: all 250ms ease;
+}
+.vertical-switch:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.vertical-switch .chev {
+  width: 8px; height: 8px; display: inline-block;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.shell-menu {
+  width: 32px; height: 32px; border-radius: 50%; border: none;
+  background: transparent; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; color: var(--ink);
+}
+.shell-menu:hover { background: var(--line); }
+.shell-menu svg { width: 18px; height: 18px; }
+
+/* SCREEN */
+.screen { padding: 8px var(--pad) 24px; }
+
+.back {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--muted); font-size: 13px; text-decoration: none;
+  margin: 6px 0 16px; transition: color 200ms;
+}
+.back:hover { color: var(--accent); }
+
+.eyebrow {
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--accent); font-weight: 600; margin-bottom: 8px;
+}
+.page-title {
+  font-family: var(--font-display); font-size: 32px; font-weight: 500;
+  color: var(--ink); letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 12px;
+}
+.page-title .punct { color: var(--peach); font-weight: 600; }
+.page-lede {
+  font-size: 14px; line-height: 1.55; color: var(--ink); opacity: 0.78; margin: 0 0 18px;
+}
+
+/* HERO */
+.t-hero {
+  width: 100%; aspect-ratio: 16/9; border-radius: var(--radius);
+  background: linear-gradient(135deg, var(--accent-mist), var(--peach-mist));
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); margin: 2px 0 18px; box-shadow: var(--shadow);
+}
+.t-hero svg { width: 76px; height: 76px; opacity: 0.5; }
+
+/* INFO STRIP */
+.info-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0 0 8px; }
+.info-item {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 13px 8px; text-align: center; box-shadow: var(--shadow);
+}
+.info-val {
+  font-family: var(--font-display); font-size: 17px; font-weight: 600;
+  color: var(--accent); line-height: 1; margin-bottom: 5px;
+}
+.info-lbl { font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); }
+
+/* SECTION HEADER */
+.sh {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 32px 0 14px; padding-top: 12px; border-top: 1px solid var(--line);
+}
+.sh h3 {
+  font-family: var(--font-display); font-size: 21px; font-weight: 500;
+  color: var(--ink); letter-spacing: -0.01em; margin: 0; line-height: 1.1;
+}
+.sh h3 .punct { color: var(--peach); }
+.sh a {
+  font-size: 12px; color: var(--accent); font-weight: 500;
+  text-decoration: none; white-space: nowrap; padding-left: 8px;
+}
+
+/* CHECKLIST */
+.checklist { list-style: none; margin: 4px 0 0; }
+.checklist li {
+  position: relative; padding: 10px 0 10px 28px; font-size: 13.5px;
+  color: var(--ink); opacity: 0.88; line-height: 1.5; border-bottom: 1px solid var(--line);
+}
+.checklist li:last-child { border-bottom: none; }
+.checklist li::before {
+  content: '✓'; position: absolute; left: 2px; top: 10px; color: var(--verified); font-weight: 700;
+}
+.checklist li.no { opacity: 0.6; }
+.checklist li.no::before { content: '×'; color: var(--muted); }
+
+/* TEKNİKLER */
+.tech-list { display: flex; flex-direction: column; gap: 8px; }
+.tech-card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 12px 14px; box-shadow: var(--shadow);
+}
+.tech-name {
+  font-family: var(--font-display); font-size: 15px; font-weight: 600;
+  color: var(--accent); margin-bottom: 3px;
+}
+.tech-desc { font-size: 12.5px; color: var(--ink); opacity: 0.82; line-height: 1.45; }
+.tech-note {
+  font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.5; margin-top: 10px; padding: 0 2px;
+}
+
+/* İYİLEŞME TAKVİMİ */
+.timeline { position: relative; margin: 4px 0 0; padding-left: 22px; }
+.timeline::before {
+  content: ''; position: absolute; left: 5px; top: 6px; bottom: 8px; width: 2px; background: var(--line);
+}
+.tl-item { position: relative; padding: 0 0 16px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-item::before {
+  content: ''; position: absolute; left: -21px; top: 3px; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--accent); border: 2px solid var(--bg);
+}
+.tl-when {
+  font-size: 11px; font-weight: 600; letter-spacing: 0.3px;
+  color: var(--accent); text-transform: uppercase; margin-bottom: 2px;
+}
+.tl-what { font-size: 13px; color: var(--ink); opacity: 0.85; line-height: 1.45; }
+.tl-note { font-size: 12px; color: var(--muted); font-style: italic; line-height: 1.5; margin-top: 12px; }
+
+/* HEKİM BAKIŞI */
+.hekim {
+  background: var(--expert-soft); border-left: 3px solid var(--expert);
+  border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 18px; margin: 4px 0 0;
+}
+.hekim-text {
+  font-family: var(--font-display); font-style: italic; font-size: 15px;
+  line-height: 1.5; color: var(--expert); margin: 0 0 12px;
+}
+.hekim-author { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--expert); font-weight: 600; }
+.hekim-avatar {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--expert), #4A6B93); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 11px; font-weight: 600;
+}
+
+/* UZMAN SATIRLARI */
+.exp-row {
+  display: flex; align-items: center; gap: 12px; background: var(--surface);
+  border: 1px solid transparent; border-left: 3px solid var(--expert); border-radius: var(--radius);
+  padding: 12px 14px; margin-bottom: 8px; box-shadow: var(--shadow);
+  text-decoration: none; color: var(--ink); transition: all 220ms ease;
+}
+.exp-row:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.exp-av {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--expert), #4A6B93); color: #fff;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 500; font-size: 17px; flex-shrink: 0;
+}
+.exp-main { flex: 1; min-width: 0; }
+.exp-name {
+  font-family: var(--font-display); font-size: 15px; font-weight: 500;
+  color: var(--ink); line-height: 1.1; margin-bottom: 3px;
+}
+.exp-meta { font-size: 11px; color: var(--muted); line-height: 1.3; }
+.exp-verify {
+  display: inline-flex; align-items: center; gap: 3px; font-size: 9px; color: var(--verified);
+  background: var(--verified-soft); padding: 3px 7px; border-radius: 4px;
+  font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; margin-top: 5px;
+}
+.exp-rating { text-align: right; font-size: 12px; color: var(--ink); flex-shrink: 0; }
+.exp-rating .stars { color: var(--peach); font-size: 10px; letter-spacing: 1px; display: block; margin-bottom: 2px; }
+.exp-rating .src { font-size: 9px; color: var(--muted); display: block; margin-top: 2px; letter-spacing: .2px; }
+
+/* ŞEFFAFLIK NOTU */
+.note {
+  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  padding: 12px 14px; font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 12px;
+}
+.note b { color: var(--accent); font-weight: 600; }
+
+/* STICKY CTA */
+.sticky-cta {
+  position: sticky; bottom: 0;
+  margin: 26px calc(var(--pad) * -1) 0; padding: 14px var(--pad) 20px;
+  background: linear-gradient(to top, var(--bg) 60%, transparent);
+}
+.cta {
+  display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+  padding: 15px 24px; border: none; border-radius: 100px;
+  background: var(--peach); color: var(--ink);
+  font-family: var(--font-body); font-size: 15px; font-weight: 600; cursor: pointer;
+  transition: all 200ms ease; box-shadow: 0 8px 20px -8px rgba(229,147,123,.55);
+}
+.cta:hover { background: var(--peach-deep); transform: translateY(-1px); }
+.cta-sub { text-align: center; font-size: 11px; color: var(--muted); margin-top: 8px; }
+
+/* NEOME FAB */
+.neome-fab {
+  position: fixed; right: 20px; bottom: 90px; width: 52px; height: 52px; border-radius: 50%;
+  background: var(--accent); color: #fff; border: 3px solid var(--surface);
+  box-shadow: 0 8px 20px -6px rgba(0, 101, 72, 0.35); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; z-index: 40;
+}
+.neome-fab svg { width: 24px; height: 24px; }
+@media (min-width: 900px) { .neome-fab { right: calc(50% - 195px); } }
+.neome-fab::before {
+  content: ''; position: absolute; inset: -5px; border-radius: 50%;
+  border: 2px solid var(--accent); opacity: 0.35; animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.35; }
+  50% { transform: scale(1.15); opacity: 0; }
+}
+
+/* Demo bar */
+.demo-toolbar {
+  position: fixed; top: 0; left: 0; right: 0; background: var(--ink); z-index: 500;
+  padding: 8px 16px; display: flex; align-items: center; justify-content: space-between;
+  color: var(--peach-soft); font-size: 11px;
+}
+.demo-toolbar b { color: var(--peach); }
+.frame { padding-top: 32px; }
+</style>
+</head>
+<body>
+
+<div class="demo-toolbar">
+  <span><b>Estetik · Tedavi detayı</b> · Saç Ekimi · v4 stili</span>
+  <span style="font-size: 10px; letter-spacing: 1px; opacity: 0.7;">2 / 6</span>
+</div>
+
+<div class="frame">
+
+  <!-- SHELL -->
+  <div class="shell">
+    <a href="index.html" class="shell-logo"><span class="semi">;</span>yeniben</a>
+    <button class="vertical-switch"><span>Estetik</span><span class="chev"></span></button>
+    <button class="shell-menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="screen">
+
+    <a href="index.html" class="back">← Estetik</a>
+
+    <div class="eyebrow">Estetik · Saç</div>
+    <h1 class="page-title">Saç Ekimi<span class="punct">;</span></h1>
+    <p class="page-lede">
+      Ensedeki (donör) sağlıklı kökleri, dökülen bölgeye tek tek nakleden mikrocerrahi işlem.
+      Doğru planlandığında kalıcı ve doğal sonuç verir — asıl fark teknikte değil, kimin planladığında.
+    </p>
+
+    <!-- HERO -->
+    <div class="t-hero">
+      <svg viewBox="0 0 100 100" fill="currentColor">
+        <circle cx="50" cy="50" r="20" opacity="0.4"/>
+        <circle cx="50" cy="50" r="35" fill="none" stroke="currentColor" stroke-width="2" opacity="0.5"/>
+      </svg>
+    </div>
+
+    <!-- INFO STRIP -->
+    <div class="info-strip">
+      <div class="info-item"><div class="info-val">6-8 saat</div><div class="info-lbl">Süre</div></div>
+      <div class="info-item"><div class="info-val">2.000–4.500</div><div class="info-lbl">Greft</div></div>
+      <div class="info-item"><div class="info-val">€2.550'den</div><div class="info-lbl">Fiyat</div></div>
+    </div>
+
+    <!-- KİMLER İÇİN UYGUN -->
+    <div class="sh"><h3>Kimler için uygun<span class="punct">;</span></h3></div>
+    <ul class="checklist">
+      <li>Şakak geri çekilmesi, tepede seyrelme ya da ön saç çizgisi kaybı olanlar</li>
+      <li>Donör alanı (ense) yeterli yoğunlukta olanlar</li>
+      <li>Androgenetik (erkek/kadın tipi) dökülme yaşayanlar</li>
+      <li class="no">Dökülmesi hâlâ ilerleyen, önce tıbbi tedavi gerekenler</li>
+      <li class="no">Donör rezervi yetersiz olanlar</li>
+    </ul>
+
+    <!-- TEKNİKLER -->
+    <div class="sh"><h3>Teknikler<span class="punct">;</span></h3></div>
+    <div class="tech-list">
+      <div class="tech-card">
+        <div class="tech-name">FUE</div>
+        <div class="tech-desc">Greftler tek tek alınır. Geniş alanlarda ve yüksek greft sayısında daha uygun.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-name">DHI</div>
+        <div class="tech-desc">Kanal açma ve yerleştirme tek adımda. Küçük/bölgesel alanlarda ve sık ekimde tercih edilir.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-name">Safir FUE</div>
+        <div class="tech-desc">Safir uçlu kanallarla açılır; daha ince kesi, iddiaya göre daha hızlı iyileşme.</div>
+      </div>
+    </div>
+    <p class="tech-note">Rakip değil, farklı araç. Hangisinin sana uyduğu muayeneye bağlı — fotoğraftan kesin teknik öneren tahmin yapıyordur.</p>
+
+    <!-- İYİLEŞME -->
+    <div class="sh"><h3>İyileşme süreci<span class="punct">;</span></h3></div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-when">İlk ~10 gün</div><div class="tl-what">Kabuklanma ve özel yıkama dönemi.</div></div>
+      <div class="tl-item"><div class="tl-when">15. gün – 2. ay</div><div class="tl-what">Şok dökülme — ekilen saçların geçici dökülmesi. Normal ve beklenen.</div></div>
+      <div class="tl-item"><div class="tl-when">3. ay</div><div class="tl-what">Yeni çıkışlar başlar, bölge yavaşça belirginleşir.</div></div>
+      <div class="tl-item"><div class="tl-when">9–12 ay</div><div class="tl-what">Nihai sonuç oturur; yoğunluk ve doğallık netleşir.</div></div>
+    </div>
+    <p class="tl-note">"1 haftada iyileşirsin" diyen genelde sadece kızarıklığı kastediyordur — gerçek sonuç aylara yayılır.</p>
+
+    <!-- HEKİM BAKIŞI -->
+    <div class="sh"><h3>Hekim bakışı<span class="punct">;</span></h3></div>
+    <div class="hekim">
+      <p class="hekim-text">
+        "Asıl soru teknik değil: doktor o gün kaç operasyona bizzat giriyor, tasarımı ve planlamayı kim yapıyor?
+        Bir hekim günde birden fazla 6-8 saatlik işlemi tek başına yürütemez. Doğru sonuç, doğru planlamadan çıkar."
+      </p>
+      <div class="hekim-author">
+        <span class="hekim-avatar">EC</span>
+        <span>Dr. Emrah Cinik · Saç ekimi, 20+ yıl</span>
+      </div>
+    </div>
+
+    <!-- UZMANLAR -->
+    <div class="sh">
+      <h3>Bu tedaviyi<br>uygulayan uzmanlar<span class="punct">;</span></h3>
+      <a href="#">Tümü →</a>
+    </div>
+
+    <a class="exp-row" href="#">
+      <div class="exp-av">EC</div>
+      <div class="exp-main">
+        <div class="exp-name">Dr. Emrah Cinik</div>
+        <div class="exp-meta">Cinik Hospital · İstanbul · 20+ yıl</div>
+        <div class="exp-verify">✓ Doğrulanmış</div>
+      </div>
+      <div class="exp-rating">
+        <span class="stars">★★★★★</span>4.9
+        <span class="src">1.673 · RealSelf</span>
+      </div>
+    </a>
+
+    <a class="exp-row" href="#">
+      <div class="exp-av">SA</div>
+      <div class="exp-main">
+        <div class="exp-name">Dr. Serkan Aygın</div>
+        <div class="exp-meta">Serkan Aygın Clinic · İstanbul · Dermatoloji</div>
+        <div class="exp-verify">✓ Doğrulanmış</div>
+      </div>
+      <div class="exp-rating">
+        <span class="stars">★★★★★</span>4.9
+        <span class="src">6.281 · Dr.Visor</span>
+      </div>
+    </a>
+
+    <a class="exp-row" href="#">
+      <div class="exp-av">LA</div>
+      <div class="exp-main">
+        <div class="exp-name">Dr. Levent Acar</div>
+        <div class="exp-meta">Cosmedica · İstanbul, Şişli · 20.000+ işlem</div>
+        <div class="exp-verify">✓ Doğrulanmış</div>
+      </div>
+      <div class="exp-rating">
+        <span class="stars">★★★★☆</span>4.8
+        <span class="src">Trustpilot</span>
+      </div>
+    </a>
+
+    <p class="note">
+      <b>★ puanlar</b> bağımsız platformlardan (Trustpilot · RealSelf · Dr.Visor) derlenir; birebir aynı ölçek değildir — kaynağı görmek için uzmana dokun.
+      Yeniben'de listelenen klinikler <b>kayıtlı/faturalı ödeme</b> ilkesiyle çalışır; "nakit indirimi / faturasız" baskısı bir risk sinyalidir.
+    </p>
+
+    <!-- STICKY CTA -->
+    <div class="sticky-cta">
+      <button class="cta">Bana uygun uzmanı bul</button>
+      <div class="cta-sub">Ücretsiz ön konsültasyon · bilgi sadece bu aşamada istenir</div>
+    </div>
+
+  </div>
+</div>
+
+<button class="neome-fab" aria-label="Neome — estetik asistanın">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2.5l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/>
+    <circle cx="18.7" cy="17.6" r="1.5"/>
+  </svg>
+</button>
+
+</body>
+</html>
