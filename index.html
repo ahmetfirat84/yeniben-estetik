@@ -735,55 +735,218 @@ body {
   background: var(--accent-mist);
 }
 
-/* Neome inline — küçük, alt kısımda */
-.neome-inline {
-  background: transparent;
-  border: 1px dashed rgba(60,30,20,0.15);
+/* NEOME — AI asistan kartı (üstte, arama altında) */
+.neome-ai {
+  margin: 18px 0 4px;
+  background: linear-gradient(135deg, var(--accent-mist), var(--peach-mist));
+  border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 14px 16px;
+  padding: 15px 16px;
+  box-shadow: var(--shadow);
+}
+.neome-ai-top {
   display: flex;
-  gap: 12px;
   align-items: center;
-  margin-top: 36px;
-  cursor: pointer;
-  transition: all 250ms;
-  text-decoration: none;
-  color: var(--ink);
+  gap: 11px;
 }
-.neome-inline:hover {
-  background: var(--surface);
-  border-style: solid;
-  border-color: var(--accent);
-}
-.neome-inline-avatar {
-  width: 34px;
-  height: 34px;
+.neome-ai-avatar {
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #00a074);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px -4px rgba(0,101,72,.5);
+}
+.neome-ai-avatar svg { width: 21px; height: 21px; color: #fff; }
+.neome-ai-titles { flex: 1; min-width: 0; }
+.neome-ai-name {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1;
+}
+.neome-ai-status {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.neome-ai-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--verified);
+  box-shadow: 0 0 0 0 rgba(0,101,72,.5);
+  animation: neome-dot 2s ease-in-out infinite;
+}
+@keyframes neome-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,101,72,.45); }
+  50% { box-shadow: 0 0 0 5px rgba(0,101,72,0); }
+}
+.neome-ai-text {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  opacity: 0.82;
+  margin: 11px 0 12px;
+}
+.neome-ai-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.neome-ai-chip {
+  font-size: 11.5px;
+  padding: 7px 13px;
+  border-radius: 100px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 200ms;
+  text-decoration: none;
+}
+.neome-ai-chip:hover {
   background: var(--accent);
   color: #fff;
+  border-color: var(--accent);
+}
+
+/* GERÇEK SONUÇLAR — foto-öncelikli (before/after) */
+.result-card {
+  min-width: 216px;
+  max-width: 216px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform 250ms;
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+.result-card:hover { transform: translateY(-2px); }
+.result-visual {
+  aspect-ratio: 4/3;
+  background: linear-gradient(90deg, var(--accent-mist) 0 50%, var(--peach-mist) 50% 100%);
+  position: relative;
+}
+.result-visual::before,
+.result-visual::after {
+  position: absolute;
+  top: 8px;
+  padding: 3px 7px;
+  background: rgba(255,255,255,0.9);
+  border-radius: 4px;
+  color: var(--ink);
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.result-visual::before { content: 'Öncesi'; left: 8px; }
+.result-visual::after { content: 'Sonrası'; right: 8px; }
+.result-cap {
+  padding: 11px 13px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.result-tag {
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.15;
+}
+.result-note {
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--verified);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* İNSANLAR NE DİYOR — yorum-öncelikli (foto yok) */
+.review-card {
+  min-width: 258px;
+  max-width: 258px;
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+  cursor: pointer;
+  transition: transform 250ms;
+  text-decoration: none;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.review-card:hover { transform: translateY(-2px); }
+.review-quotemark {
+  font-family: var(--font-display);
+  font-size: 34px;
+  line-height: 0.5;
+  color: var(--peach);
+  height: 16px;
+}
+.review-quote {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--ink);
+  margin: 0;
+  flex: 1;
+}
+.review-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.review-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--peach-soft);
+  color: var(--peach-deep);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 15px;
-  flex-shrink: 0;
-}
-.neome-inline-text {
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--ink);
-  flex: 1;
-  opacity: 0.85;
-}
-.neome-inline-text b {
-  color: var(--accent);
+  font-size: 12px;
   font-weight: 600;
-}
-.neome-inline-arrow {
-  color: var(--accent);
-  font-size: 16px;
   flex-shrink: 0;
+}
+.review-author { flex: 1; min-width: 0; }
+.review-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.review-treatment { font-size: 10.5px; color: var(--muted); }
+.review-status {
+  font-size: 9px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--verified);
+  font-weight: 600;
 }
 
 /* Neome FAB */
@@ -807,6 +970,7 @@ body {
   font-size: 22px;
   z-index: 40;
 }
+.neome-fab svg { width: 24px; height: 24px; }
 @media (min-width: 900px) {
   .neome-fab {
     right: calc(50% - 195px);
@@ -937,6 +1101,30 @@ body {
       </p>
     </div>
 
+    <!-- NEOME — AI asistan (üstte) -->
+    <div class="neome-ai">
+      <div class="neome-ai-top">
+        <div class="neome-ai-avatar">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.5l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/>
+            <circle cx="18.7" cy="17.6" r="1.5"/>
+          </svg>
+        </div>
+        <div class="neome-ai-titles">
+          <div class="neome-ai-name">Neome</div>
+          <div class="neome-ai-status"><span class="neome-ai-dot"></span> Sana özel estetik asistanın · çevrimiçi</div>
+        </div>
+      </div>
+      <p class="neome-ai-text">
+        Hangi tedavi sana uygun, ne kadar tutar, kim yapmalı — birkaç kısa soruyla birlikte bulalım.
+      </p>
+      <div class="neome-ai-chips">
+        <a class="neome-ai-chip">Cildime ne uygun?</a>
+        <a class="neome-ai-chip">Bütçeme göre öner</a>
+        <a class="neome-ai-chip">Uzmanları karşılaştır</a>
+      </div>
+    </div>
+
     <!-- 1. TEDAVİLER -->
     <div class="sh">
       <h3>En çok araştırılan<br>tedaviler<span class="punct">;</span></h3>
@@ -977,7 +1165,7 @@ body {
         </div>
       </a>
 
-      <a class="t-card">
+      <a class="t-card" href="tedavi.html">
         <div class="t-card-visual">
           <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2"><path d="M30 60 Q50 30 70 60" opacity="0.6"/><path d="M25 70 Q50 40 75 70" opacity="0.4"/></svg>
         </div>
@@ -1013,59 +1201,88 @@ body {
 
     <a href="#" class="see-all">Tüm tedavileri keşfet →</a>
 
-    <!-- 2. SOSYAL İSPAT — merged: gerçek sonuçlar + yorum -->
+    <!-- 2. GERÇEK SONUÇLAR — before/after fotoğraflar -->
     <div class="sh">
-      <h3>Sonuçlar &amp;<br>deneyimler<span class="punct">;</span></h3>
+      <h3>Gerçek<br>sonuçlar<span class="punct">;</span></h3>
       <a href="#">Tümü →</a>
     </div>
-    <p class="sh-desc">Doğrulanmış kullanıcılardan gerçek fotoğraflar ve deneyimler — süreçlerin ham hâli.</p>
+    <p class="sh-desc">Doğrulanmış kullanıcılardan öncesi/sonrası fotoğraflar — süreçlerin ham hâli.</p>
 
     <div class="proof-scroll">
-      <a class="proof-card">
-        <div class="proof-visual"></div>
-        <div class="proof-body">
-          <div class="proof-tag">Saç Ekimi · 8. ay</div>
-          <p class="proof-quote">"Doktor tasarımı bizzat yaptı, sonuç beklentimin üstünde. Ekip süreç boyunca ulaşılabilirdi."</p>
-          <div class="proof-meta">
-            <div class="proof-avatar">M</div>
-            <div class="proof-author">
-              <div class="proof-name">Murat, 41</div>
-              <div class="proof-treatment">Cinik Hospital · İstanbul</div>
-            </div>
-            <div class="proof-status">Memnun</div>
+      <a class="result-card">
+        <div class="result-visual"></div>
+        <div class="result-cap">
+          <div class="result-tag">Saç Ekimi · 8. ay</div>
+          <div class="result-note">✓ Doğrulanmış sonuç</div>
+        </div>
+      </a>
+      <a class="result-card">
+        <div class="result-visual"></div>
+        <div class="result-cap">
+          <div class="result-tag">Botoks · 3. ay</div>
+          <div class="result-note">✓ Doğrulanmış sonuç</div>
+        </div>
+      </a>
+      <a class="result-card">
+        <div class="result-visual"></div>
+        <div class="result-cap">
+          <div class="result-tag">Rinoplasti · 6. ay</div>
+          <div class="result-note">✓ Doğrulanmış sonuç</div>
+        </div>
+      </a>
+      <a class="result-card">
+        <div class="result-visual"></div>
+        <div class="result-cap">
+          <div class="result-tag">Mezoterapi · 4. seans</div>
+          <div class="result-note">✓ Doğrulanmış sonuç</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- 3. İNSANLAR NE DİYOR — deneyimler / yorumlar -->
+    <div class="sh">
+      <h3>İnsanlar<br>ne diyor<span class="punct">;</span></h3>
+      <a href="#">Tümü →</a>
+    </div>
+    <p class="sh-desc">Süreci yaşamış kullanıcıların kendi sözleriyle deneyimleri.</p>
+
+    <div class="proof-scroll">
+      <a class="review-card">
+        <div class="review-quotemark">&ldquo;</div>
+        <p class="review-quote">Doktor tasarımı bizzat yaptı, sonuç beklentimin üstünde. Ekip süreç boyunca ulaşılabilirdi.</p>
+        <div class="review-meta">
+          <div class="review-avatar">M</div>
+          <div class="review-author">
+            <div class="review-name">Murat, 41</div>
+            <div class="review-treatment">Saç Ekimi · İstanbul</div>
           </div>
+          <div class="review-status">Memnun</div>
         </div>
       </a>
 
-      <a class="proof-card">
-        <div class="proof-visual"></div>
-        <div class="proof-body">
-          <div class="proof-tag">Botoks · 3. ay</div>
-          <p class="proof-quote">"En çok değer verdiğim şey şeffaflıktı. Fiyat, süreç, riskler — hepsi baştan konuşuldu."</p>
-          <div class="proof-meta">
-            <div class="proof-avatar">E</div>
-            <div class="proof-author">
-              <div class="proof-name">Elif, 34</div>
-              <div class="proof-treatment">Dr. Ayşe Yıldız · İzmir</div>
-            </div>
-            <div class="proof-status">Memnun</div>
+      <a class="review-card">
+        <div class="review-quotemark">&ldquo;</div>
+        <p class="review-quote">En çok değer verdiğim şey şeffaflıktı. Fiyat, süreç, riskler — hepsi baştan konuşuldu.</p>
+        <div class="review-meta">
+          <div class="review-avatar">E</div>
+          <div class="review-author">
+            <div class="review-name">Elif, 34</div>
+            <div class="review-treatment">Botoks · İzmir</div>
           </div>
+          <div class="review-status">Memnun</div>
         </div>
       </a>
 
-      <a class="proof-card">
-        <div class="proof-visual"></div>
-        <div class="proof-body">
-          <div class="proof-tag">Rinoplasti · 6. ay</div>
-          <p class="proof-quote">"Sonuçtan memnunum. Tek not: iyileşme dönemini daha net anlatsalardı daha az endişelenirdim."</p>
-          <div class="proof-meta">
-            <div class="proof-avatar">D</div>
-            <div class="proof-author">
-              <div class="proof-name">Deniz, 28</div>
-              <div class="proof-treatment">Dr. Serkan Aygın · İstanbul</div>
-            </div>
-            <div class="proof-status">Memnun</div>
+      <a class="review-card">
+        <div class="review-quotemark">&ldquo;</div>
+        <p class="review-quote">Sonuçtan memnunum. Tek not: iyileşme dönemini daha net anlatsalardı daha az endişelenirdim.</p>
+        <div class="review-meta">
+          <div class="review-avatar">D</div>
+          <div class="review-author">
+            <div class="review-name">Deniz, 28</div>
+            <div class="review-treatment">Rinoplasti · İstanbul</div>
           </div>
+          <div class="review-status">Memnun</div>
         </div>
       </a>
     </div>
@@ -1135,20 +1352,15 @@ body {
       </a>
     </div>
 
-    <!-- 5. NEOME -->
-    <a class="neome-inline">
-      <div class="neome-inline-avatar">N</div>
-      <div class="neome-inline-text">
-        <b>Kararsızsan Neome'ye sor.</b><br>
-        3-4 kısa soruyla senin için doğru olanı işaret edebilirim.
-      </div>
-      <span class="neome-inline-arrow">→</span>
-    </a>
-
   </div>
 </div>
 
-<button class="neome-fab">N</button>
+<button class="neome-fab" aria-label="Neome — estetik asistanın">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M12 2.5l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/>
+    <circle cx="18.7" cy="17.6" r="1.5"/>
+  </svg>
+</button>
 
 </body>
 </html>
