@@ -275,19 +275,12 @@ body {
   background: var(--verified-soft); padding: 3px 7px; border-radius: 4px;
   font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase; margin-top: 5px;
 }
-.exp-rating { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; flex-shrink: 0; }
+.exp-rating { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
 .grate { display: inline-flex; align-items: center; gap: 4px; }
 .g-logo { width: 14px; height: 14px; }
 .exp-rating b { font-size: 13px; color: var(--ink); font-weight: 600; }
+.exp-rating .gcount { font-size: 11px; color: var(--muted); }
 .exp-rating .stars { color: var(--peach); font-size: 10px; letter-spacing: 1px; }
-.exp-rating .glabel { font-size: 9px; color: var(--muted); letter-spacing: 0.2px; }
-
-/* ŞEFFAFLIK NOTU */
-.note {
-  background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm);
-  padding: 12px 14px; font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 12px;
-}
-.note b { color: var(--accent); font-weight: 600; }
 
 /* STICKY CTA */
 .sticky-cta {
@@ -453,9 +446,8 @@ body {
         <div class="exp-verify">✓ Doğrulanmış</div>
       </div>
       <div class="exp-rating">
-        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.9</b></div>
+        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.9</b><span class="gcount">2.413</span></div>
         <span class="stars">★★★★★</span>
-        <span class="glabel">Google</span>
       </div>
     </a>
 
@@ -467,9 +459,8 @@ body {
         <div class="exp-verify">✓ Doğrulanmış</div>
       </div>
       <div class="exp-rating">
-        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.8</b></div>
+        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.8</b><span class="gcount">1.887</span></div>
         <span class="stars">★★★★★</span>
-        <span class="glabel">Google</span>
       </div>
     </a>
 
@@ -481,16 +472,10 @@ body {
         <div class="exp-verify">✓ Doğrulanmış</div>
       </div>
       <div class="exp-rating">
-        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.9</b></div>
+        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.9</b><span class="gcount">3.204</span></div>
         <span class="stars">★★★★★</span>
-        <span class="glabel">Google</span>
       </div>
     </a>
-
-    <p class="note">
-      <b>★ puanlar Google değerlendirmelerinden</b> alınır — tek, tanıdık bir referans.
-      Yeniben'de listelenen klinikler <b>kayıtlı/faturalı ödeme</b> ilkesiyle çalışır; "nakit indirimi / faturasız" baskısı bir risk sinyalidir.
-    </p>
 
     <!-- STICKY CTA -->
     <div class="sticky-cta">
