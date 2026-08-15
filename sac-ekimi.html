@@ -252,43 +252,34 @@ body {
   font-family: var(--font-display); font-size: 11px; font-weight: 600;
 }
 
-/* KLİNİK ÖNİZLEME KARTLARI (foto-öncelikli, yatay scroll) */
-.clinic-scroll {
-  display: flex; gap: 12px; overflow-x: auto;
-  padding: 4px var(--pad) 8px; margin: 0 calc(var(--pad) * -1);
-  scrollbar-width: none;
-}
-.clinic-scroll::-webkit-scrollbar { display: none; }
-.clinic-card {
-  min-width: 244px; max-width: 244px;
-  background: var(--surface); border-radius: var(--radius);
-  overflow: hidden; box-shadow: var(--shadow);
+/* KLİNİK ÖNİZLEME KARTLARI (foto-öncelikli, alt-alta liste) */
+.clinic-list { display: flex; flex-direction: column; gap: 10px; }
+.clinic-row {
+  display: flex; gap: 12px; background: var(--surface);
+  border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow);
   text-decoration: none; color: var(--ink);
-  display: flex; flex-direction: column;
-  transition: transform 250ms;
+  border: 1px solid transparent; transition: transform 220ms ease, box-shadow 220ms ease;
 }
-.clinic-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
-.clinic-photo { position: relative; aspect-ratio: 16/9; background: var(--accent-mist); }
-.clinic-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.clinic-photo--logo { display: flex; align-items: center; justify-content: center; background: var(--surface-2); }
-.clinic-photo--logo img { width: auto; height: auto; max-width: 60%; max-height: 50%; object-fit: contain; }
+.clinic-row:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--line); }
+.clinic-thumb { position: relative; width: 112px; flex-shrink: 0; align-self: stretch; background: var(--accent-mist); }
+.clinic-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.clinic-thumb--logo { display: flex; align-items: center; justify-content: center; background: var(--surface-2); padding: 12px; }
+.clinic-thumb--logo img { width: 100%; height: auto; max-height: 56%; object-fit: contain; }
 .clinic-verified {
-  position: absolute; top: 8px; left: 8px;
-  display: inline-flex; align-items: center; gap: 4px;
+  position: absolute; top: 7px; left: 7px;
+  display: inline-flex; align-items: center; gap: 3px;
   background: rgba(255,255,255,0.92); color: var(--verified);
-  font-size: 9px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase;
-  padding: 4px 8px; border-radius: 100px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  font-size: 8.5px; font-weight: 700; letter-spacing: 0.3px; text-transform: uppercase;
+  padding: 3px 7px; border-radius: 100px; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
 }
-.clinic-body { padding: 12px 13px 13px; display: flex; flex-direction: column; gap: 5px; }
-.clinic-name {
-  font-family: var(--font-display); font-size: 16px; font-weight: 600;
-  color: var(--ink); line-height: 1.1;
-}
+.clinic-info { flex: 1; min-width: 0; padding: 11px 13px 11px 2px; display: flex; flex-direction: column; gap: 2px; }
+.clinic-name { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.15; }
 .clinic-loc { font-size: 11.5px; color: var(--muted); }
-.clinic-rating { display: flex; align-items: center; gap: 5px; margin-top: 2px; font-size: 12px; color: var(--ink); }
-.clinic-rating .g-logo { width: 14px; height: 14px; }
-.clinic-rating b { font-weight: 600; }
+.clinic-rating { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--ink); margin-top: 3px; }
+.clinic-rating .g-logo { width: 13px; height: 13px; }
 .clinic-rating .gcount { color: var(--muted); }
+.clinic-price { font-size: 12.5px; color: var(--accent); font-weight: 600; margin-top: 4px; }
+.clinic-price em { color: var(--muted); font-weight: 400; font-style: normal; font-size: 11px; }
 
 /* STICKY CTA */
 .sticky-cta {
@@ -448,40 +439,43 @@ body {
     </div>
     <p class="sh-desc">Sana yakın, doğrulanmış klinikler.</p>
 
-    <div class="clinic-scroll">
-      <a class="clinic-card" href="#">
-        <div class="clinic-photo">
+    <div class="clinic-list">
+      <a class="clinic-row" href="#">
+        <div class="clinic-thumb">
           <img src="assets/este_clinic.jpg" alt="Este Medical Group kliniği" loading="lazy">
           <span class="clinic-verified">✓ Doğrulanmış</span>
         </div>
-        <div class="clinic-body">
+        <div class="clinic-info">
           <div class="clinic-name">Este Medical Group</div>
           <div class="clinic-loc">Etiler · İstanbul</div>
           <div class="clinic-rating"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.7</b><span class="gcount">· 1.400+ yorum</span></div>
+          <div class="clinic-price">₺120.000 – 160.000 <em>· standart–kök hücreli</em></div>
         </div>
       </a>
 
-      <a class="clinic-card" href="#">
-        <div class="clinic-photo clinic-photo--logo">
+      <a class="clinic-row" href="#">
+        <div class="clinic-thumb clinic-thumb--logo">
           <img src="assets/cosmedica_logo.png" alt="Cosmedica" loading="lazy">
           <span class="clinic-verified">✓ Doğrulanmış</span>
         </div>
-        <div class="clinic-body">
+        <div class="clinic-info">
           <div class="clinic-name">Cosmedica</div>
           <div class="clinic-loc">Levent · İstanbul</div>
           <div class="clinic-rating"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.9</b><span class="gcount">· 1.681 yorum</span></div>
+          <div class="clinic-price">₺122.000<em>'den</em></div>
         </div>
       </a>
 
-      <a class="clinic-card" href="#">
-        <div class="clinic-photo clinic-photo--logo">
+      <a class="clinic-row" href="#">
+        <div class="clinic-thumb clinic-thumb--logo">
           <img src="assets/aygin_logo.svg" alt="Serkan Aygın Clinic" loading="lazy">
           <span class="clinic-verified">✓ Doğrulanmış</span>
         </div>
-        <div class="clinic-body">
+        <div class="clinic-info">
           <div class="clinic-name">Serkan Aygın Clinic</div>
           <div class="clinic-loc">Şişli · İstanbul</div>
           <div class="clinic-rating"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.5</b><span class="gcount">· 11.282 yorum</span></div>
+          <div class="clinic-price"><em>Teklif ile netleşir</em></div>
         </div>
       </a>
     </div>
