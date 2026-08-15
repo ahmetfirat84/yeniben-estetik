@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>yeniben; estetik — Dr. Levent Acar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6efe9; --surface: #ffffff; --surface-2: #fbf5f0;
+  --ink: #241a16; --muted: #8a7a72; --line: #efe2da;
+  --shadow: 0 1px 2px rgba(60,30,20,.05), 0 6px 20px rgba(60,30,20,.07);
+  --shadow-md: 0 4px 12px rgba(60,30,20,.08), 0 12px 32px rgba(60,30,20,.10);
+  --radius: 16px; --radius-sm: 11px; --pad: 18px; --frame-w: 430px;
+  --peach: #ffa489; --peach-deep: #e5937b; --peach-soft: #fdeae4; --peach-mist: #fff5f0;
+  --accent: #006548; --accent-soft: #e2f0e9; --accent-mist: #f0f7f3;
+  --expert: #1E3A5F; --expert-soft: #e6ecf3;
+  --verified: #006548; --verified-soft: #e2f0e9;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.frame { max-width: var(--frame-w); margin: 0 auto; background: var(--bg); min-height: 100vh; position: relative; padding-bottom: 96px; }
+@media (min-width: 900px) {
+  body { background: linear-gradient(180deg, #ebe0d5 0%, #f6efe9 50%, #ebe0d5 100%); }
+  .frame { box-shadow: 0 0 60px -10px rgba(60,30,20,.15); margin-top: 20px; margin-bottom: 20px; min-height: calc(100vh - 40px); border-radius: var(--radius); overflow: hidden; }
+}
+.shell { background: var(--bg); padding: 14px var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.shell-logo { font-family: var(--font-display); font-weight: 500; font-size: 22px; color: var(--peach); line-height: 1; letter-spacing: -0.5px; display: inline-flex; align-items: baseline; gap: 3px; text-decoration: none; }
+.shell-logo .semi { font-style: italic; font-size: 26px; transform: translateY(3px); font-weight: 600; }
+.vertical-switch { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--surface); color: var(--accent); border: 1px solid var(--line); border-radius: 100px; font-size: 12px; font-weight: 500; letter-spacing: 0.3px; cursor: pointer; }
+.vertical-switch .chev { width: 8px; height: 8px; display: inline-block; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translate(-1px, -1px); }
+.shell-menu { width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); }
+.shell-menu svg { width: 18px; height: 18px; }
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; text-decoration: none; padding: 4px var(--pad) 6px; }
+.back:hover { color: var(--accent); }
+
+/* DOCTOR HEADER */
+.dhead { display: flex; gap: 14px; align-items: center; padding: 12px var(--pad) 4px; }
+.dphoto { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex-shrink: 0; box-shadow: var(--shadow-md); border: 3px solid var(--surface); }
+.dinfo { min-width: 0; }
+.dinfo h1 { font-family: var(--font-display); font-size: 23px; font-weight: 600; color: var(--ink); line-height: 1.1; margin-bottom: 3px; }
+.dinfo .sub { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.dmeta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12px; align-items: center; padding: 8px var(--pad) 0; }
+.dmeta a, .dmeta span { color: var(--accent); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
+.dmeta .g-logo { width: 13px; height: 13px; }
+.dmeta .grey { color: var(--muted); font-weight: 400; }
+.dmeta .ver { color: var(--verified); }
+
+/* KONSÜLT */
+.konsult { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px var(--pad) 4px; }
+.konsult .k { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 11px 12px; box-shadow: var(--shadow); }
+.konsult .k .t { font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 2px; }
+.konsult .k .d { font-size: 11px; color: var(--muted); }
+.konsult .k .d b { color: var(--accent); font-weight: 600; }
+
+/* TABS */
+.tabs { position: sticky; top: 32px; z-index: 30; background: var(--bg); display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 12px var(--pad) 10px; border-bottom: 1px solid var(--line); }
+.tabs::-webkit-scrollbar { display: none; }
+.tab { padding: 7px 13px; border-radius: 100px; font-size: 12.5px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; transition: all 160ms; }
+.tab.active { background: var(--accent); color: #fff; }
+
+/* SECTIONS */
+.sec { padding: 20px var(--pad) 4px; scroll-margin-top: 88px; }
+.sec h3 { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--ink); margin-bottom: 12px; }
+.sec h3 .punct { color: var(--peach); }
+.about { font-size: 13.5px; line-height: 1.6; color: var(--ink); opacity: 0.85; }
+.about b { color: var(--accent); font-weight: 600; }
+.sub-h { font-size: 11.5px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); margin: 16px 0 8px; }
+.link-row { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--accent); font-weight: 500; text-decoration: none; }
+.soft-empty { font-size: 12.5px; color: var(--muted); line-height: 1.5; font-style: italic; }
+
+/* UYGULADIĞI KLİNİK */
+.clinic-lead { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 11px 13px; box-shadow: var(--shadow); text-decoration: none; color: var(--ink); }
+.clinic-lead .cl-logo { width: 50px; height: 50px; border-radius: 12px; background: #fff; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; padding: 7px; flex-shrink: 0; }
+.clinic-lead .cl-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.clinic-lead .cl-n { font-family: var(--font-display); font-size: 16px; font-weight: 600; color: var(--ink); line-height: 1.1; }
+.clinic-lead .cl-r { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+.clinic-lead .go { margin-left: auto; color: var(--accent); font-size: 16px; }
+
+/* NİTELİKLER (accordion) */
+.qual { border-top: 1px solid var(--line); }
+.qual details { border-bottom: 1px solid var(--line); }
+.qual summary { padding: 13px 0; font-size: 14px; font-weight: 500; color: var(--ink); cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+.qual summary::-webkit-details-marker { display: none; }
+.qual summary::after { content: ''; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform 200ms; flex-shrink: 0; }
+.qual details[open] summary::after { transform: rotate(-135deg); }
+.qual .qbody { padding: 0 0 14px; font-size: 13px; color: var(--ink); opacity: 0.88; line-height: 1.55; }
+.qual .qbody ul { padding-left: 18px; margin: 0; }
+.qual .pending { color: var(--muted); font-style: italic; opacity: 1; }
+
+/* ÖNCESİ/SONRASI kategorili */
+.ba-cats { display: flex; flex-direction: column; gap: 8px; }
+.ba-cat { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); }
+.ba-cat .thumb { width: 56px; height: 42px; border-radius: 8px; background: linear-gradient(90deg, var(--accent-mist) 0 50%, var(--peach-mist) 50% 100%); flex-shrink: 0; position: relative; }
+.ba-cat .thumb::before, .ba-cat .thumb::after { position: absolute; top: 4px; font-size: 7px; font-weight: 700; text-transform: uppercase; color: var(--ink); opacity: 0.6; }
+.ba-cat .thumb::before { content: 'Ö'; left: 6px; } .ba-cat .thumb::after { content: 'S'; right: 6px; }
+.ba-cat .nm { flex: 1; font-size: 13px; font-weight: 500; color: var(--ink); }
+.ba-cat .ct { font-size: 11px; color: var(--muted); }
+
+/* OLANAKLAR/FACIL & ÖDÜLLER */
+.facil { list-style: none; }
+.facil li { position: relative; padding: 8px 0 8px 26px; font-size: 13px; color: var(--ink); opacity: 0.85; border-bottom: 1px solid var(--line); }
+.facil li:last-child { border-bottom: none; }
+.facil li::before { content: '★'; position: absolute; left: 2px; top: 8px; color: var(--peach); }
+
+/* YORUMLAR */
+.reviews { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); text-align: center; }
+.reviews .big { font-family: var(--font-display); font-size: 34px; font-weight: 600; color: var(--ink); line-height: 1; }
+.reviews .stars { color: var(--peach); font-size: 15px; letter-spacing: 2px; margin: 6px 0 4px; }
+.reviews .cnt { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
+.reviews .cnt svg { width: 13px; height: 13px; }
+.reviews .go { display: inline-block; margin-top: 12px; font-size: 12.5px; color: var(--accent); font-weight: 500; text-decoration: none; }
+.reviews .src { font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+
+/* STICKY CTA */
+.cta-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: var(--frame-w); background: linear-gradient(to top, var(--bg) 62%, transparent); padding: 12px var(--pad) 18px; display: flex; gap: 8px; z-index: 45; }
+.btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; padding: 14px 12px; border-radius: 100px; font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 200ms; }
+.btn-outline { background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent); }
+.btn-outline:hover { background: var(--accent-mist); }
+.btn-primary { background: var(--peach); color: var(--ink); border: 1.5px solid var(--peach); box-shadow: 0 8px 20px -8px rgba(229,147,123,.55); }
+.btn-primary:hover { background: var(--peach-deep); border-color: var(--peach-deep); }
+
+.demo-toolbar { position: fixed; top: 0; left: 0; right: 0; background: var(--ink); z-index: 500; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; color: var(--peach-soft); font-size: 11px; }
+.demo-toolbar b { color: var(--peach); }
+.frame { padding-top: 32px; }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="g-logo" viewBox="0 0 24 24">
+    <path fill="#4285F4" d="M23.5 12.27c0-.79-.07-1.54-.2-2.27H12v4.51h6.47a5.53 5.53 0 0 1-2.4 3.63v3h3.88c2.27-2.09 3.55-5.17 3.55-8.87z"/>
+    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.01c-1.08.72-2.45 1.16-4.05 1.16-3.11 0-5.75-2.1-6.69-4.92H1.29v3.09A11.99 11.99 0 0 0 12 24z"/>
+    <path fill="#FBBC05" d="M5.31 14.32c-.24-.72-.38-1.49-.38-2.32s.14-1.6.38-2.32V6.59H1.29A11.99 11.99 0 0 0 0 12c0 1.94.47 3.77 1.29 5.41l4.02-3.09z"/>
+    <path fill="#EA4335" d="M12 4.76c1.76 0 3.33.61 4.57 1.79l3.43-3.43C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.29 6.59l4.02 3.09C6.25 6.86 8.89 4.76 12 4.76z"/>
+  </symbol>
+</svg>
+
+<div class="demo-toolbar">
+  <span><b>Estetik · Doktor profili</b> · Dr. Levent Acar</span>
+  <span style="font-size: 10px; letter-spacing: 1px; opacity: 0.7;">4 / 6</span>
+</div>
+
+<div class="frame">
+
+  <div class="shell">
+    <a href="index.html" class="shell-logo"><span class="semi">;</span>yeniben</a>
+    <button class="vertical-switch"><span>Estetik</span><span class="chev"></span></button>
+    <button class="shell-menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+
+  <a href="cosmedica.html" class="back">← Cosmedica</a>
+
+  <!-- DOCTOR HEADER -->
+  <div class="dhead">
+    <img class="dphoto" src="assets/acar.jpg" alt="Dr. Levent Acar">
+    <div class="dinfo">
+      <h1>Dr. Levent Acar</h1>
+      <div class="sub">Saç ekimi & plastik cerrahi · Cosmedica kurucusu · 16+ yıl</div>
+    </div>
+  </div>
+  <div class="dmeta">
+    <a href="#yorumlar"><svg class="g-logo" viewBox="0 0 24 24"><use href="#g-logo"/></svg> 4.9 <span class="grey">· Cosmedica</span></a>
+    <a href="https://cosmedica.com/dr-levent-acar/" target="_blank" rel="noopener">Web ↗</a>
+    <span class="ver">✓ Doğrulanmış</span>
+  </div>
+
+  <!-- KONSÜLT -->
+  <div class="konsult">
+    <div class="k"><div class="t">Online konsültasyon</div><div class="d"><b>Ücretsiz</b> · 30 dk</div></div>
+    <div class="k"><div class="t">Yüz yüze</div><div class="d"><b>500 ₺</b> · 30 dk</div></div>
+  </div>
+
+  <!-- TABS -->
+  <nav class="tabs" id="tabs">
+    <a class="tab active" href="#ozet">Özet</a>
+    <a class="tab" href="#nitelikler">Nitelikler</a>
+    <a class="tab" href="#sonuclar">Sonuçlar</a>
+    <a class="tab" href="#qa">Q&amp;A</a>
+    <a class="tab" href="#oduller">Ödüller</a>
+    <a class="tab" href="#yorumlar">Yorumlar</a>
+  </nav>
+
+  <!-- ÖZET -->
+  <section class="sec" id="ozet">
+    <h3>Özet<span class="punct">;</span></h3>
+    <p class="about">
+      Dr. Levent Acar, <b>16+ yıl</b> deneyime sahip, DHI ve Safir FUE tekniklerinde uzmanlaşmış bir saç ekimi
+      ve plastik cerrahi hekimi. Kurucusu olduğu Cosmedica'da <b>20.000+ işlem</b> gerçekleştirdi; Avrupa'nın
+      ödüllü saç ekimi doktorları arasında gösteriliyor.
+    </p>
+    <div class="sub-h">Uyguladığı klinik</div>
+    <a class="clinic-lead" href="cosmedica.html">
+      <div class="cl-logo"><img src="assets/cosmedica_logo.png" alt="Cosmedica"></div>
+      <div>
+        <div class="cl-n">Cosmedica</div>
+        <div class="cl-r">Levent · İstanbul · Google 4.9 · 1.681</div>
+      </div>
+      <span class="go">→</span>
+    </a>
+  </section>
+
+  <!-- NİTELİKLER -->
+  <section class="sec" id="nitelikler">
+    <h3>Nitelikler<span class="punct">;</span></h3>
+    <div class="qual">
+      <details open>
+        <summary>Uzmanlık teknikleri</summary>
+        <div class="qbody"><ul><li>DHI · Safir FUE</li><li>Regenera Activa kök hücre</li><li>İğnesiz anestezi (Jet Injection) · PRPX</li></ul></div>
+      </details>
+      <details>
+        <summary>Deneyim</summary>
+        <div class="qbody"><ul><li>16+ yıl saç ekimi & plastik cerrahi</li><li>20.000+ işlem</li><li>Cosmedica kurucusu (2007)</li></ul></div>
+      </details>
+      <details>
+        <summary>Eğitim</summary>
+        <div class="qbody pending">Eğitim ve mezuniyet bilgileri doğrulandıkça eklenecek.</div>
+      </details>
+      <details>
+        <summary>Üyelikler / Dernekler</summary>
+        <div class="qbody pending">Dernek üyelikleri doğrulandıkça eklenecek.</div>
+      </details>
+    </div>
+  </section>
+
+  <!-- SONUÇLAR -->
+  <section class="sec" id="sonuclar">
+    <h3>Sonuçlar<span class="punct">;</span></h3>
+
+    <div class="sub-h">Öncesi / Sonrası</div>
+    <div class="ba-cats">
+      <div class="ba-cat"><div class="thumb"></div><div class="nm">Saç ekimi</div><div class="ct">yakında</div></div>
+      <div class="ba-cat"><div class="thumb"></div><div class="nm">Sakal ekimi</div><div class="ct">yakında</div></div>
+    </div>
+    <p class="soft-empty" style="margin-top:8px;">Doğrulanmış öncesi/sonrası görselleri klinikten geldikçe kategorilere dolacak.</p>
+
+    <div class="sub-h">Videolar</div>
+    <a class="link-row" href="https://cosmedica.com" target="_blank" rel="noopener">Dr. Acar'ın işlem ve sonuç videoları sitesinde ↗</a>
+
+    <div class="sub-h">Hasta deneyimleri</div>
+    <p class="soft-empty">Gün / hafta / ay yolculuk kayıtları yakında.</p>
+  </section>
+
+  <!-- Q&A -->
+  <section class="sec" id="qa">
+    <h3>Doktor cevaplıyor<span class="punct">;</span></h3>
+    <p class="soft-empty">Dr. Acar, saç ekimiyle ilgili hasta sorularını burada yanıtlayacak — soru-cevap akışı yakında açılıyor.</p>
+    <a class="link-row" href="#" style="margin-top:10px;">Dr. Acar'a soru sor →</a>
+  </section>
+
+  <!-- ÖDÜLLER -->
+  <section class="sec" id="oduller">
+    <h3>Ödüller<span class="punct">;</span></h3>
+    <ul class="facil">
+      <li>Avrupa'nın ödüllü saç ekimi doktorları arasında</li>
+      <li>15+ uluslararası ödül ve profesyonel tanınırlık</li>
+    </ul>
+    <p class="soft-empty" style="margin-top:8px;">Ödül belgeleri doğrulandıkça tek tek listelenecek.</p>
+  </section>
+
+  <!-- YORUMLAR -->
+  <section class="sec" id="yorumlar">
+    <h3>Yorumlar<span class="punct">;</span></h3>
+    <div class="reviews">
+      <div class="big">4.9</div>
+      <div class="stars">★★★★★</div>
+      <div class="cnt"><svg><use href="#g-logo"/></svg> 1.681 Google değerlendirmesi</div>
+      <div class="src">Cosmedica kliniği üzerinden toplanıyor</div>
+      <br>
+      <a class="go" href="https://www.google.com/search?q=Cosmedica+Dr+Acar+yorumlar" target="_blank" rel="noopener">Google'da tüm yorumları oku ↗</a>
+    </div>
+  </section>
+
+</div>
+
+<!-- STICKY CTA -->
+<div class="cta-bar">
+  <a class="btn btn-outline" href="#">Konsültasyon talep et</a>
+  <a class="btn btn-primary" href="#">Fiyat teklifi al</a>
+</div>
+
+<script>
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var secs = tabs.map(function(t){ return document.querySelector(t.getAttribute('href')); });
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ tabs.forEach(function(x){ x.classList.remove('active'); }); t.classList.add('active'); }); });
+  var ticking = false;
+  function spy(){
+    var y = window.scrollY + 150, best = 0;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
+    tabs.forEach(function(x){ x.classList.remove('active'); });
+    tabs[best].classList.add('active');
+    tabs[best].parentNode.scrollLeft = tabs[best].offsetLeft - 16;
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){ if (!ticking) { window.requestAnimationFrame(spy); ticking = true; } });
+</script>
+
+</body>
+</html>
