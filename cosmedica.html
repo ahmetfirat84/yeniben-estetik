@@ -407,5 +407,39 @@ body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: 
   function closeLb(){ document.getElementById('lb').classList.remove('open'); }
 </script>
 
+<script>
+/* Google Places (New) — gerçek yorumlar; ahmetfirat84.github.io/* ile kısıtlı key */
+(function(){
+  var API_KEY='AIzaSyCp-9BR7nrNVHQ5XZR2p2MgBuONnf_QoAE';
+  var QUERY='Cosmedica Dr. Acar saç ekimi Levent İstanbul';
+  (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({key:API_KEY,v:"weekly"});
+  function esc(s){var d=document.createElement('div');d.textContent=(s==null?'':s);return d.innerHTML;}
+  function stars(n){n=Math.round(n||5);return '★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n);}
+  function rel(r){if(r.relativePublishTimeDescription)return r.relativePublishTimeDescription;var pt=r.publishTime;if(!pt)return '';var days=(Date.now()-new Date(pt).getTime())/864e5;if(days<31)return Math.max(1,Math.round(days))+' gün önce';var mo=Math.round(days/30.4);if(mo<12)return mo+' ay önce';return Math.max(1,Math.round(mo/12))+' yıl önce';}
+  async function load(){
+    try{
+      var lib=await google.maps.importLibrary('places');
+      var res=await lib.Place.searchByText({textQuery:QUERY,fields:['displayName','rating','userRatingCount','reviews'],maxResultCount:1,language:'tr',region:'tr'});
+      var places=res.places||[];if(!places.length)return;
+      var p=places[0];
+      var big=document.querySelector('.reviews .big');if(big&&p.rating)big.textContent=Number(p.rating).toFixed(1);
+      var cnt=document.querySelector('.reviews .cnt');if(cnt&&p.userRatingCount)cnt.innerHTML='<svg><use href="#g-logo"/></svg> '+p.userRatingCount.toLocaleString('tr-TR')+' Google değerlendirmesi';
+      var note=document.querySelector('.rv-note');if(note)note.textContent='Google değerlendirmelerinden — en güncel yorumlar';
+      var rv=p.reviews||[];if(!rv.length)return;
+      var list=document.getElementById('reviewList');list.innerHTML='';
+      rv.slice(0,5).forEach(function(r){
+        var nm=(r.authorAttribution&&r.authorAttribution.displayName)||'Google kullanıcısı';
+        var init=(nm.trim().charAt(0)||'G').toUpperCase();
+        var txt=(r.text&&(r.text.text||r.text))||'';
+        var el=document.createElement('div');el.className='rv';
+        el.innerHTML='<div class="rv-top"><div class="rv-av">'+esc(init)+'</div><div class="rv-who"><div class="rv-name">'+esc(nm)+'</div><div class="rv-meta"><svg class="g-logo" viewBox="0 0 24 24"><use href="#g-logo"/></svg> '+esc(rel(r))+'</div></div><div class="rv-stars">'+stars(r.rating)+'</div></div><p class="rv-text">'+esc(txt)+'</p>';
+        list.appendChild(el);
+      });
+    }catch(e){/* hata olursa temsili kartlar kalır */}
+  }
+  if(document.readyState!=='loading')load();else window.addEventListener('DOMContentLoaded',load);
+})();
+</script>
+
 </body>
 </html>
