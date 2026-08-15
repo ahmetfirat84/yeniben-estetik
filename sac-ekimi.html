@@ -260,10 +260,13 @@ body {
   text-decoration: none; color: var(--ink); transition: all 220ms ease;
 }
 .exp-row:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-.exp-photo {
-  width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
-  background: var(--expert-soft); flex-shrink: 0;
+.prov-logo {
+  width: 56px; height: 56px; border-radius: 12px; background: #fff;
+  border: 1px solid var(--line); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center; padding: 8px;
 }
+.prov-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.prov-tags { font-size: 11px; color: var(--muted); line-height: 1.3; margin-top: 4px; }
 .exp-main { flex: 1; min-width: 0; }
 .exp-name {
   font-family: var(--font-display); font-size: 15px; font-weight: 500;
@@ -419,61 +422,66 @@ body {
     </div>
     <p class="tl-note">"1 haftada iyileşirsin" diyen genelde sadece kızarıklığı kastediyordur — gerçek sonuç aylara yayılır.</p>
 
-    <!-- HEKİM BAKIŞI -->
-    <div class="sh"><h3>Hekim bakışı<span class="punct">;</span></h3></div>
+    <!-- YENİBEN NOTU -->
+    <div class="sh"><h3>Yeniben notu<span class="punct">;</span></h3></div>
     <div class="hekim">
       <p class="hekim-text">
-        "Asıl soru teknik değil: doktor o gün kaç operasyona bizzat giriyor, tasarımı ve planlamayı kim yapıyor?
-        Bir hekim günde birden fazla 6-8 saatlik işlemi tek başına yürütemez. Doğru sonuç, doğru planlamadan çıkar."
+        Saç ekiminde asıl fark teknikte değil: operasyona kim, hangi aşamada bizzat giriyor?
+        Bir hekim günde birden fazla 6-8 saatlik işlemi tek başına yürütemez — bu yüzden
+        "kim planlıyor, kim uyguluyor" sorusu fiyattan önce gelir.
       </p>
       <div class="hekim-author">
-        <span class="hekim-avatar">EC</span>
-        <span>Dr. Emrah Cinik · Saç ekimi, 20+ yıl</span>
+        <span class="hekim-avatar">;</span>
+        <span>Yeniben Editöryel · Saç ekimi rehberi</span>
       </div>
     </div>
 
-    <!-- UZMANLAR -->
+    <!-- KLİNİKLER (provider) -->
     <div class="sh">
-      <h3>Bu tedaviyi<br>uygulayan uzmanlar<span class="punct">;</span></h3>
+      <h3>Bu tedaviyi<br>sunan klinikler<span class="punct">;</span></h3>
       <a href="#">Tümü →</a>
     </div>
+    <p class="sh-desc">Kaan'ın gündemindeki, doğrulanmış klinikler — Google puanına göre sıralı.</p>
 
     <a class="exp-row" href="#">
-      <img class="exp-photo" src="assets/cinik.jpg" alt="Dr. Emrah Cinik" loading="lazy" width="52" height="52">
+      <div class="prov-logo"><img src="assets/cosmedica_logo.png" alt="Cosmedica" loading="lazy"></div>
       <div class="exp-main">
-        <div class="exp-name">Dr. Emrah Cinik</div>
-        <div class="exp-meta">Cinik Hospital · İstanbul · 20+ yıl</div>
-        <div class="exp-verify">✓ Doğrulanmış</div>
+        <div class="exp-name">Cosmedica</div>
+        <div class="exp-meta">Levent · İstanbul · Dr. Levent Acar liderliğinde</div>
+        <div class="prov-tags">DHI · Safir FUE · 20.000+ işlem</div>
+        <div class="exp-verify">✓ Faaliyet izinli</div>
       </div>
       <div class="exp-rating">
-        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.9</b><span class="gcount">2.413</span></div>
-        <span class="stars">★★★★★</span>
+        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.9</b></div>
+        <span class="gcount">1.681 yorum</span>
       </div>
     </a>
 
     <a class="exp-row" href="#">
-      <img class="exp-photo" src="assets/aygin.jpg" alt="Dr. Serkan Aygın" loading="lazy" width="52" height="52">
+      <div class="prov-logo"><img src="assets/este_logo.svg" alt="Este Medical Group" loading="lazy"></div>
       <div class="exp-main">
-        <div class="exp-name">Dr. Serkan Aygın</div>
-        <div class="exp-meta">Serkan Aygın Clinic · İstanbul · Dermatoloji</div>
-        <div class="exp-verify">✓ Doğrulanmış</div>
+        <div class="exp-name">Este Medical Group</div>
+        <div class="exp-meta">Etiler, Beşiktaş · İstanbul</div>
+        <div class="prov-tags">DHI · Safir FUE · Biotech</div>
+        <div class="exp-verify">✓ Faaliyet izinli</div>
       </div>
       <div class="exp-rating">
-        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.8</b><span class="gcount">1.887</span></div>
-        <span class="stars">★★★★★</span>
+        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.7</b></div>
+        <span class="gcount">1.400+ yorum</span>
       </div>
     </a>
 
     <a class="exp-row" href="#">
-      <img class="exp-photo" src="assets/acar.jpg" alt="Dr. Levent Acar" loading="lazy" width="52" height="52">
+      <div class="prov-logo"><img src="assets/aygin_logo.svg" alt="Serkan Aygın Clinic" loading="lazy"></div>
       <div class="exp-main">
-        <div class="exp-name">Dr. Levent Acar</div>
-        <div class="exp-meta">Cosmedica · İstanbul, Şişli · 20.000+ işlem</div>
-        <div class="exp-verify">✓ Doğrulanmış</div>
+        <div class="exp-name">Serkan Aygın Clinic</div>
+        <div class="exp-meta">Şişli · İstanbul · Dr. Serkan Aygın</div>
+        <div class="prov-tags">FUE · Safir · DHI</div>
+        <div class="exp-verify">✓ Faaliyet izinli</div>
       </div>
       <div class="exp-rating">
-        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.9</b><span class="gcount">3.204</span></div>
-        <span class="stars">★★★★★</span>
+        <div class="grate"><svg class="g-logo"><use href="#g-logo"/></svg><b>4.5</b></div>
+        <span class="gcount">11.282 yorum</span>
       </div>
     </a>
 
