@@ -112,9 +112,32 @@ body {
 .chip.on { border-style: solid; border-color: var(--accent); color: var(--accent); background: var(--accent-mist); opacity: 1; }
 
 /* SORT ROW */
-.sortrow { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: 12px; color: var(--muted); }
+.sortrow { position: relative; display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; font-size: 12px; color: var(--muted); }
 .sortrow .sort { color: var(--ink); font-weight: 500; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
-.sortrow .sort .car { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-1px); }
+.sortrow .sort b { font-weight: 600; }
+.sortrow .sort .car { width: 7px; height: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-1px); transition: transform 180ms; }
+.sortrow.open .sort .car { transform: rotate(-135deg) translateY(1px); }
+.sortmenu {
+  position: absolute; top: 28px; left: 0; z-index: 20; background: var(--surface);
+  border: 1px solid var(--line); border-radius: var(--radius-sm); box-shadow: var(--shadow-md);
+  padding: 4px; display: none; min-width: 190px;
+}
+.sortrow.open .sortmenu { display: block; }
+.sortmenu button {
+  display: block; width: 100%; text-align: left; padding: 9px 12px; border: none; background: transparent;
+  font-family: var(--font-body); font-size: 12.5px; color: var(--ink); border-radius: 8px; cursor: pointer;
+}
+.sortmenu button:hover { background: var(--accent-mist); color: var(--accent); }
+.sortmenu button.sel { color: var(--accent); font-weight: 600; }
+
+/* DEVAMINI GÖR */
+.more-btn {
+  display: block; width: 100%; text-align: center; margin: 14px 0 2px; padding: 13px 20px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 500; color: var(--accent);
+  background: transparent; border: 1px dashed rgba(0,101,72,0.3); border-radius: 100px; cursor: pointer;
+  transition: all 200ms;
+}
+.more-btn:hover { border-style: solid; border-color: var(--accent); background: var(--accent-mist); }
 
 /* TRUST NOTE */
 .gnote { font-size: 11px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; font-style: italic; }
@@ -130,13 +153,14 @@ body {
 .clinic-thumb { position: relative; width: 112px; flex-shrink: 0; align-self: stretch; background: var(--accent-mist); }
 .clinic-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .clinic-verified {
-  position: absolute; top: 7px; left: 7px; display: inline-flex; align-items: center; gap: 3px;
-  background: rgba(255,255,255,0.92); color: var(--verified); font-size: 8.5px; font-weight: 700;
-  letter-spacing: 0.3px; text-transform: uppercase; padding: 3px 7px; border-radius: 100px;
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+  position: absolute; top: 7px; left: 7px; width: 22px; height: 22px; border-radius: 50%;
+  background: rgba(255,255,255,0.95); color: var(--verified);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800; box-shadow: 0 1px 3px rgba(60,30,20,.2);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); cursor: help;
 }
 .clinic-type {
-  position: absolute; top: 7px; right: 7px; background: rgba(36,26,22,0.72); color: #fff;
+  position: absolute; top: 8px; right: 7px; background: rgba(36,26,22,0.72); color: #fff;
   font-size: 8.5px; font-weight: 600; letter-spacing: 0.3px; text-transform: uppercase;
   padding: 3px 7px; border-radius: 100px;
 }
@@ -237,9 +261,14 @@ body {
     </div>
 
     <!-- SORT ROW -->
-    <div class="sortrow">
-      <span class="sort">Sıralama: Sana uygunluk <span class="car"></span></span>
+    <div class="sortrow" id="sortrow">
+      <span class="sort" onclick="toggleSort(event)">Sıralama: <b id="sortlabel">Yakınlığa göre</b> <span class="car"></span></span>
       <span id="count">4 sonuç</span>
+      <div class="sortmenu" id="sortmenu">
+        <button class="sel" onclick="setSort('Yakınlığa göre', this)">Yakınlığa göre</button>
+        <button onclick="setSort('Google puanına göre', this)">Google puanına göre</button>
+        <button onclick="setSort('Fiyat: düşükten yükseğe', this)">Fiyat: düşükten yükseğe</button>
+      </div>
     </div>
 
     <p class="gnote">★ puanlar Google değerlendirmelerinden alınır. Listelenen tüm sağlayıcılar faaliyet izinli ve kayıtlı ödeme ilkesiyle çalışır.</p>
@@ -249,7 +278,7 @@ body {
       <a class="clinic-row prov" data-type="klinik" href="#">
         <div class="clinic-thumb">
           <img src="assets/este_clinic.jpg" alt="Este Medical Group" loading="lazy">
-          <span class="clinic-verified">✓ Doğrulanmış</span>
+          <span class="clinic-verified" title="Doğrulanmış profil — faaliyet izinli, kayıtlı ödeme">✓</span>
           <span class="clinic-type">Klinik</span>
         </div>
         <div class="clinic-info">
@@ -263,7 +292,7 @@ body {
       <a class="clinic-row prov" data-type="klinik" href="#">
         <div class="clinic-thumb">
           <img src="assets/cosmedica_clinic.jpg" alt="Cosmedica" loading="lazy">
-          <span class="clinic-verified">✓ Doğrulanmış</span>
+          <span class="clinic-verified" title="Doğrulanmış profil — faaliyet izinli, kayıtlı ödeme">✓</span>
           <span class="clinic-type">Klinik</span>
         </div>
         <div class="clinic-info">
@@ -277,7 +306,7 @@ body {
       <a class="clinic-row prov" data-type="klinik" href="#">
         <div class="clinic-thumb">
           <img src="assets/doku_clinic.jpg" alt="Doku Clinic" loading="lazy">
-          <span class="clinic-verified">✓ Doğrulanmış</span>
+          <span class="clinic-verified" title="Doğrulanmış profil — faaliyet izinli, kayıtlı ödeme">✓</span>
           <span class="clinic-type">Klinik</span>
         </div>
         <div class="clinic-info">
@@ -291,7 +320,7 @@ body {
       <a class="clinic-row prov" data-type="doktor" href="#">
         <div class="clinic-thumb">
           <img src="assets/cinik.jpg" alt="Dr. Emrah Cinik" loading="lazy">
-          <span class="clinic-verified">✓ Doğrulanmış</span>
+          <span class="clinic-verified" title="Doğrulanmış profil — faaliyet izinli, kayıtlı ödeme">✓</span>
           <span class="clinic-type">Doktor</span>
         </div>
         <div class="clinic-info">
@@ -303,6 +332,8 @@ body {
       </a>
 
     </div>
+
+    <button class="more-btn" id="more" onclick="showMore()">Devamını gör →</button>
 
     <div class="empty" id="empty">
       <div class="empty-emblem">;</div>
@@ -320,18 +351,43 @@ body {
 </button>
 
 <script>
-  function filterType(type, el) {
-    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
-    el.classList.add('active');
-    var n = 0;
-    document.querySelectorAll('.prov').forEach(function(row) {
-      var show = (type === 'all' || row.dataset.type === type);
-      row.style.display = show ? '' : 'none';
-      if (show) n++;
-    });
-    document.getElementById('count').textContent = n + ' sonuç';
-    document.getElementById('empty').style.display = n === 0 ? 'block' : 'none';
+  var LIMIT = 3, expanded = false, curType = 'all';
+
+  function render() {
+    var rows = Array.prototype.slice.call(document.querySelectorAll('.prov'));
+    var matching = rows.filter(function(r){ return curType === 'all' || r.dataset.type === curType; });
+    var limited = (curType === 'all' && !expanded);
+    rows.forEach(function(r){ r.style.display = 'none'; });
+    matching.forEach(function(r, i){ if (!limited || i < LIMIT) r.style.display = ''; });
+    document.getElementById('count').textContent = matching.length + ' sonuç';
+    document.getElementById('empty').style.display = matching.length === 0 ? 'block' : 'none';
+    var more = document.getElementById('more');
+    more.style.display = (limited && matching.length > LIMIT) ? 'block' : 'none';
   }
+
+  function filterType(type, el) {
+    document.querySelectorAll('.ptab').forEach(function(t){ t.classList.remove('active'); });
+    el.classList.add('active');
+    curType = type; expanded = false;
+    render();
+  }
+
+  function showMore() { expanded = true; render(); }
+
+  function toggleSort(e) {
+    e.stopPropagation();
+    document.getElementById('sortrow').classList.toggle('open');
+  }
+  function setSort(label, el) {
+    document.getElementById('sortlabel').textContent = label;
+    document.querySelectorAll('.sortmenu button').forEach(function(b){ b.classList.remove('sel'); });
+    el.classList.add('sel');
+    document.getElementById('sortrow').classList.remove('open');
+    // Gerçek sıralama mantığı (yakınlık/puan/fiyat) gerçek veri + konum bağlanınca eklenecek.
+  }
+  document.addEventListener('click', function(){ document.getElementById('sortrow').classList.remove('open'); });
+
+  render();
 </script>
 
 </body>
