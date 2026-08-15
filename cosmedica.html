@@ -106,6 +106,9 @@ body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: 
 .rv-meta .g-logo { width: 11px; height: 11px; }
 .rv-stars { color: var(--peach); font-size: 11px; letter-spacing: 1px; flex-shrink: 0; }
 .rv-text { font-size: 13px; line-height: 1.5; color: var(--ink); opacity: 0.85; margin-top: 9px; }
+.rv-more { background: none; border: none; color: var(--accent); font-family: var(--font-body); font-size: 12.5px; font-weight: 500; cursor: pointer; padding: 0; }
+.gmap { margin-top: 14px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow); }
+.gmap iframe { width: 100%; height: 200px; border: 0; display: block; }
 .sec h3 { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--ink); margin-bottom: 12px; }
 .sec h3 .punct { color: var(--peach); }
 .about { font-size: 13.5px; line-height: 1.6; color: var(--ink); opacity: 0.85; }
@@ -357,6 +360,9 @@ body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: 
       </div>
     </div>
     <a class="gmap-go" href="https://www.google.com/maps/search/Cosmedica+Dr+Acar+Levent+Istanbul" target="_blank" rel="noopener">Google'da tüm 1.681 yorumu oku ↗</a>
+    <div class="gmap">
+      <iframe src="https://maps.google.com/maps?q=Cosmedica%20Dr%20Acar%20Levent%20Istanbul&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Cosmedica harita"></iframe>
+    </div>
   </section>
 
 </div>
@@ -424,6 +430,7 @@ body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: 
       var p=places[0];
       var big=document.querySelector('.reviews .big');if(big&&p.rating)big.textContent=Number(p.rating).toFixed(1);
       var cnt=document.querySelector('.reviews .cnt');if(cnt&&p.userRatingCount)cnt.innerHTML='<svg><use href="#g-logo"/></svg> '+p.userRatingCount.toLocaleString('tr-TR')+' Google değerlendirmesi';
+      var go=document.querySelector('.gmap-go');if(go&&p.userRatingCount)go.textContent="Google'da tüm "+p.userRatingCount.toLocaleString('tr-TR')+' yorumu oku ↗';
       var note=document.querySelector('.rv-note');if(note)note.textContent='Google değerlendirmelerinden — en güncel yorumlar';
       var rv=p.reviews||[];if(!rv.length)return;
       var list=document.getElementById('reviewList');list.innerHTML='';
@@ -431,8 +438,10 @@ body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: 
         var nm=(r.authorAttribution&&r.authorAttribution.displayName)||'Google kullanıcısı';
         var init=(nm.trim().charAt(0)||'G').toUpperCase();
         var txt=(r.text&&(r.text.text||r.text))||'';
+        var LIMIT=240,isLong=txt.length>LIMIT,shown=isLong?txt.slice(0,LIMIT).trim()+'… ':txt;
         var el=document.createElement('div');el.className='rv';
-        el.innerHTML='<div class="rv-top"><div class="rv-av">'+esc(init)+'</div><div class="rv-who"><div class="rv-name">'+esc(nm)+'</div><div class="rv-meta"><svg class="g-logo" viewBox="0 0 24 24"><use href="#g-logo"/></svg> '+esc(rel(r))+'</div></div><div class="rv-stars">'+stars(r.rating)+'</div></div><p class="rv-text">'+esc(txt)+'</p>';
+        el.innerHTML='<div class="rv-top"><div class="rv-av">'+esc(init)+'</div><div class="rv-who"><div class="rv-name">'+esc(nm)+'</div><div class="rv-meta"><svg class="g-logo" viewBox="0 0 24 24"><use href="#g-logo"/></svg> '+esc(rel(r))+'</div></div><div class="rv-stars">'+stars(r.rating)+'</div></div><p class="rv-text">'+esc(shown)+(isLong?'<button class="rv-more">devamı</button>':'')+'</p>';
+        if(isLong){el.querySelector('.rv-more').addEventListener('click',function(){el.querySelector('.rv-text').textContent=txt;});}
         list.appendChild(el);
       });
     }catch(e){/* hata olursa temsili kartlar kalır */}
