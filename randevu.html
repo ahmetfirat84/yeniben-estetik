@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>yeniben; estetik — randevu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6efe9; --surface: #ffffff; --surface-2: #fbf5f0;
+  --ink: #241a16; --muted: #8a7a72; --line: #efe2da;
+  --shadow: 0 1px 2px rgba(60,30,20,.05), 0 6px 20px rgba(60,30,20,.07);
+  --shadow-md: 0 4px 12px rgba(60,30,20,.08), 0 12px 32px rgba(60,30,20,.10);
+  --radius: 16px; --radius-sm: 11px; --pad: 18px; --frame-w: 430px;
+  --peach: #ffa489; --peach-deep: #e5937b; --peach-soft: #fdeae4; --peach-mist: #fff5f0;
+  --accent: #006548; --accent-soft: #e2f0e9; --accent-mist: #f0f7f3;
+  --expert: #1E3A5F; --expert-soft: #e6ecf3; --verified: #006548;
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-body: "Jost", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.frame { max-width: var(--frame-w); margin: 0 auto; background: var(--bg); min-height: 100vh; position: relative; padding-bottom: 96px; }
+@media (min-width: 900px) {
+  body { background: linear-gradient(180deg, #ebe0d5 0%, #f6efe9 50%, #ebe0d5 100%); }
+  .frame { box-shadow: 0 0 60px -10px rgba(60,30,20,.15); margin-top: 20px; margin-bottom: 20px; min-height: calc(100vh - 40px); border-radius: var(--radius); overflow: hidden; }
+}
+.shell { background: var(--bg); padding: 14px var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.shell-logo { font-family: var(--font-display); font-weight: 500; font-size: 22px; color: var(--peach); line-height: 1; letter-spacing: -0.5px; display: inline-flex; align-items: baseline; gap: 3px; text-decoration: none; }
+.shell-logo .semi { font-style: italic; font-size: 26px; transform: translateY(3px); font-weight: 600; }
+.vertical-switch { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: var(--surface); color: var(--accent); border: 1px solid var(--line); border-radius: 100px; font-size: 12px; font-weight: 500; letter-spacing: 0.3px; cursor: pointer; }
+.vertical-switch .chev { width: 8px; height: 8px; display: inline-block; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translate(-1px, -1px); }
+.shell-menu { width: 32px; height: 32px; border-radius: 50%; border: none; background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; color: var(--ink); }
+.shell-menu svg { width: 18px; height: 18px; }
+.screen { padding: 8px var(--pad) 24px; }
+.back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; text-decoration: none; margin: 6px 0 14px; }
+.back:hover { color: var(--accent); }
+
+/* PROGRESS */
+.progress { display: flex; gap: 4px; margin-bottom: 18px; }
+.progress span { flex: 1; height: 3px; border-radius: 2px; background: var(--line); }
+.progress span.done { background: var(--accent); }
+.progress span.cur { background: var(--accent); opacity: 0.5; }
+
+.eyebrow { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 8px; }
+.page-title { font-family: var(--font-display); font-size: 30px; font-weight: 500; color: var(--ink); letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 10px; }
+.page-title .punct { color: var(--peach); font-weight: 600; }
+.page-lede { font-size: 13.5px; line-height: 1.55; color: var(--ink); opacity: 0.78; margin: 0 0 20px; }
+
+/* FORM */
+.field { margin-bottom: 16px; }
+.field label { display: block; font-size: 12px; font-weight: 600; color: var(--ink); margin-bottom: 7px; letter-spacing: 0.2px; }
+.field .opt { color: var(--muted); font-weight: 400; }
+.input, .textarea {
+  width: 100%; padding: 13px 14px; font-family: var(--font-body); font-size: 14.5px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
+  box-shadow: 0 1px 3px rgba(60,30,20,.04); transition: border-color 160ms, box-shadow 160ms;
+}
+.input::placeholder, .textarea::placeholder { color: var(--muted); opacity: 0.7; }
+.input:focus, .textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-mist); }
+.textarea { min-height: 78px; resize: vertical; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.choice {
+  display: flex; align-items: center; justify-content: center; gap: 6px; padding: 12px 10px;
+  background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius-sm);
+  font-size: 13.5px; color: var(--ink); cursor: pointer; transition: all 140ms; text-align: center;
+}
+.choice:hover { border-color: var(--accent); }
+.choice.on { border-color: var(--accent); background: var(--accent-mist); color: var(--accent); font-weight: 600; }
+
+.kvkk { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 12px 14px; font-size: 11.5px; color: var(--muted); line-height: 1.55; margin: 6px 0 4px; }
+.kvkk b { color: var(--accent); font-weight: 600; }
+.kvkk a { color: var(--accent); text-decoration: underline; }
+
+/* SUMMARY strip */
+.reqof { display: flex; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--expert); border-radius: var(--radius); padding: 11px 13px; box-shadow: var(--shadow); margin-bottom: 18px; }
+.reqof img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+.reqof .t { font-family: var(--font-display); font-size: 15px; font-weight: 600; color: var(--ink); line-height: 1.1; }
+.reqof .s { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+/* STICKY CTA */
+.sticky-cta { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: var(--frame-w); background: linear-gradient(to top, var(--bg) 60%, transparent); padding: 14px var(--pad) 18px; z-index: 45; }
+.cta { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 15px 24px; border: none; border-radius: 100px; background: var(--peach); color: var(--ink); font-family: var(--font-body); font-size: 15px; font-weight: 600; cursor: pointer; transition: all 200ms; box-shadow: 0 8px 20px -8px rgba(229,147,123,.55); }
+.cta:hover { background: var(--peach-deep); transform: translateY(-1px); }
+
+.demo-toolbar { position: fixed; top: 0; left: 0; right: 0; background: var(--ink); z-index: 500; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; color: var(--peach-soft); font-size: 11px; }
+.demo-toolbar b { color: var(--peach); }
+.frame { padding-top: 32px; }
+</style>
+</head>
+<body>
+
+<div class="demo-toolbar">
+  <span><b>Estetik · Randevu formu</b> · progressive profiling</span>
+  <span style="font-size: 10px; letter-spacing: 1px; opacity: 0.7;">5 / 6</span>
+</div>
+
+<div class="frame">
+
+  <div class="shell">
+    <a href="index.html" class="shell-logo"><span class="semi">;</span>yeniben</a>
+    <button class="vertical-switch"><span>Estetik</span><span class="chev"></span></button>
+    <button class="shell-menu" aria-label="Menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+    </button>
+  </div>
+
+  <div class="screen">
+    <a href="cosmedica.html" class="back">← Cosmedica</a>
+
+    <div class="progress">
+      <span class="done"></span><span class="done"></span><span class="done"></span><span class="done"></span><span class="cur"></span><span></span>
+    </div>
+
+    <div class="eyebrow">Randevu talebi · Saç Ekimi</div>
+    <h1 class="page-title">Birkaç bilgi<span class="punct">;</span></h1>
+    <p class="page-lede">Cosmedica sana en uygun planı ve fiyatı hazırlayabilsin diye — bilgiler yalnızca bu klinikle paylaşılır.</p>
+
+    <div class="reqof">
+      <img src="assets/cosmedica_clinic.jpg" alt="Cosmedica">
+      <div>
+        <div class="t">Cosmedica</div>
+        <div class="s">Dr. Levent Acar · Levent, İstanbul · Saç Ekimi</div>
+      </div>
+    </div>
+
+    <form onsubmit="return goOnay(event)">
+      <div class="field">
+        <label>Ad Soyad</label>
+        <input class="input" type="text" value="Kaan Yılmaz" required>
+      </div>
+
+      <div class="row2">
+        <div class="field"><label>Yaş</label><input class="input" type="number" value="45" required></div>
+        <div class="field"><label>Telefon</label><input class="input" type="tel" placeholder="05__ ___ __ __" required></div>
+      </div>
+
+      <div class="field">
+        <label>Dökülme bölgen <span class="opt">· birden fazla seçebilirsin</span></label>
+        <div class="choices" data-multi>
+          <div class="choice on">Şakaklar</div>
+          <div class="choice on">Tepe</div>
+          <div class="choice">Ön çizgi</div>
+          <div class="choice">Genel incelme</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Daha önce saç ekimi yaptırdın mı?</label>
+        <div class="choices">
+          <div class="choice on">Hayır</div>
+          <div class="choice">Evet</div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Kronik hastalık / düzenli ilaç <span class="opt">(opsiyonel)</span></label>
+        <textarea class="textarea" placeholder="Yok, veya kısaca yaz"></textarea>
+      </div>
+
+      <div class="field">
+        <label>Tercih ettiğin tarih</label>
+        <input class="input" type="text" value="Bu hafta içi, tercihen öğleden sonra">
+      </div>
+
+      <div class="kvkk">
+        <b>Gizlilik:</b> Bilgilerin yalnızca Cosmedica ile paylaşılır. KVKK aydınlatma metnini
+        <a href="#">buradan</a> okuyabilirsin.
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="sticky-cta">
+  <button class="cta" onclick="goOnay(event)">Randevu talebini gönder</button>
+</div>
+
+<script>
+  document.querySelectorAll('.choices').forEach(function(g){
+    var multi = g.hasAttribute('data-multi');
+    g.querySelectorAll('.choice').forEach(function(c){
+      c.addEventListener('click', function(){
+        if (multi) { c.classList.toggle('on'); }
+        else { g.querySelectorAll('.choice').forEach(function(x){ x.classList.remove('on'); }); c.classList.add('on'); }
+      });
+    });
+  });
+  function goOnay(e){ if(e) e.preventDefault(); window.location.href = 'onay.html'; return false; }
+</script>
+
+</body>
+</html>
