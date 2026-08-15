@@ -24,16 +24,12 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; }
 html { scroll-behavior: smooth; }
-body {
-  font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--ink); background: var(--bg);
-  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
-}
+body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
 .frame { max-width: var(--frame-w); margin: 0 auto; background: var(--bg); min-height: 100vh; position: relative; padding-bottom: 96px; }
 @media (min-width: 900px) {
   body { background: linear-gradient(180deg, #ebe0d5 0%, #f6efe9 50%, #ebe0d5 100%); }
   .frame { box-shadow: 0 0 60px -10px rgba(60,30,20,.15); margin-top: 20px; margin-bottom: 20px; min-height: calc(100vh - 40px); border-radius: var(--radius); overflow: hidden; }
 }
-/* SHELL (static on detail) */
 .shell { background: var(--bg); padding: 14px var(--pad); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .shell-logo { font-family: var(--font-display); font-weight: 500; font-size: 22px; color: var(--peach); line-height: 1; letter-spacing: -0.5px; display: inline-flex; align-items: baseline; gap: 3px; text-decoration: none; }
 .shell-logo .semi { font-style: italic; font-size: 26px; transform: translateY(3px); font-weight: 600; }
@@ -44,19 +40,27 @@ body {
 .back { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; text-decoration: none; padding: 4px var(--pad) 10px; }
 .back:hover { color: var(--accent); }
 
-/* HERO */
+/* HERO SLIDER */
 .hero { position: relative; }
-.hero img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; }
+.hero-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hero-track::-webkit-scrollbar { display: none; }
+.hero-track img { flex: 0 0 100%; width: 100%; aspect-ratio: 16/9; object-fit: cover; scroll-snap-align: start; display: block; cursor: zoom-in; }
 .hero-verified { position: absolute; top: 10px; left: 10px; width: 26px; height: 26px; border-radius: 50%; background: rgba(255,255,255,0.95); color: var(--verified); display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 800; box-shadow: 0 1px 4px rgba(60,30,20,.25); cursor: help; }
-.hero-google { position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; gap: 5px; background: rgba(255,255,255,0.95); border-radius: 100px; padding: 5px 11px; font-size: 12px; font-weight: 600; color: var(--ink); box-shadow: 0 1px 4px rgba(60,30,20,.2); text-decoration: none; }
-.hero-google svg { width: 14px; height: 14px; }
-.hero-google .c { color: var(--muted); font-weight: 400; }
+.hero-dots { position: absolute; bottom: 9px; left: 0; right: 0; display: flex; justify-content: center; gap: 5px; pointer-events: none; }
+.hero-dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.5); transition: background 180ms; }
+.hero-dots span.on { background: #fff; }
+
+/* LIGHTBOX */
+.lightbox { position: fixed; inset: 0; background: rgba(20,12,8,0.93); z-index: 600; display: none; align-items: center; justify-content: center; padding: 24px; }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+.lightbox .x { position: absolute; top: 14px; right: 18px; color: #fff; font-size: 30px; line-height: 1; cursor: pointer; opacity: 0.85; }
 
 /* IDENTITY */
 .ident { padding: 16px var(--pad) 6px; }
 .ident h1 { font-family: var(--font-display); font-size: 27px; font-weight: 600; color: var(--ink); line-height: 1.1; margin-bottom: 4px; }
 .ident .sub { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
-.ident .links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; }
+.ident .links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12.5px; align-items: center; }
 .ident .links a { color: var(--accent); text-decoration: none; font-weight: 500; display: inline-flex; align-items: center; gap: 4px; }
 
 /* KONSÜLT */
@@ -66,7 +70,7 @@ body {
 .konsult .k .d { font-size: 11px; color: var(--muted); }
 .konsult .k .d b { color: var(--accent); font-weight: 600; }
 
-/* TABS (sticky) */
+/* TABS */
 .tabs { position: sticky; top: 32px; z-index: 30; background: var(--bg); display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding: 12px var(--pad) 10px; border-bottom: 1px solid var(--line); }
 .tabs::-webkit-scrollbar { display: none; }
 .tab { padding: 7px 13px; border-radius: 100px; font-size: 12.5px; font-weight: 500; color: var(--muted); text-decoration: none; white-space: nowrap; transition: all 160ms; }
@@ -77,9 +81,14 @@ body {
 .sec h3 { font-family: var(--font-display); font-size: 20px; font-weight: 500; color: var(--ink); margin-bottom: 12px; }
 .sec h3 .punct { color: var(--peach); }
 .about { font-size: 13.5px; line-height: 1.6; color: var(--ink); opacity: 0.85; }
+.about b { color: var(--accent); font-weight: 600; }
 .addr { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+.sub-h { font-size: 11.5px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); margin: 16px 0 8px; }
+.sub-h:first-of-type { margin-top: 4px; }
+.link-row { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--accent); font-weight: 500; text-decoration: none; }
+.soft-empty { font-size: 12.5px; color: var(--muted); line-height: 1.5; font-style: italic; }
 
-/* PAKET KARŞILAŞTIRMA */
+/* PAKET */
 .pkg-intro { font-size: 12.5px; line-height: 1.55; color: var(--ink); opacity: 0.82; margin-bottom: 12px; }
 .pkg-intro b { color: var(--accent); font-weight: 600; }
 .pkg-wrap { overflow-x: auto; scrollbar-width: none; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
@@ -92,7 +101,6 @@ body {
 .pkg .vipcol { background: var(--accent-mist); }
 .pkg tr.price td { font-weight: 700; font-size: 14px; color: var(--ink); border-bottom: none; }
 .pkg tr.price td.vipcol { color: var(--accent); }
-.pkg-note { font-size: 11px; color: var(--muted); line-height: 1.5; margin-top: 10px; font-style: italic; }
 
 /* EKİP */
 .lead { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--expert); border-radius: var(--radius); padding: 12px 14px; box-shadow: var(--shadow); text-decoration: none; color: var(--ink); }
@@ -108,12 +116,6 @@ body {
 .facil li:last-child { border-bottom: none; }
 .facil li::before { content: '✓'; position: absolute; left: 2px; top: 8px; color: var(--verified); font-weight: 700; }
 
-/* FOTO GALERİ */
-.gallery { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 2px var(--pad) 6px; }
-.gallery::-webkit-scrollbar { display: none; }
-.gallery img { width: 210px; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-sm); flex-shrink: 0; box-shadow: var(--shadow); }
-.gallery-all { display: block; text-align: center; margin-top: 8px; font-size: 12.5px; color: var(--accent); font-weight: 500; text-decoration: none; }
-
 /* YORUMLAR */
 .reviews { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); text-align: center; }
 .reviews .big { font-family: var(--font-display); font-size: 34px; font-weight: 600; color: var(--ink); line-height: 1; }
@@ -121,9 +123,8 @@ body {
 .reviews .cnt { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 5px; }
 .reviews .cnt svg { width: 13px; height: 13px; }
 .reviews .go { display: inline-block; margin-top: 12px; font-size: 12.5px; color: var(--accent); font-weight: 500; text-decoration: none; }
-.soft-empty { font-size: 12.5px; color: var(--muted); line-height: 1.5; font-style: italic; }
 
-/* STICKY CTA BAR */
+/* STICKY CTA */
 .cta-bar { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: var(--frame-w); background: linear-gradient(to top, var(--bg) 62%, transparent); padding: 12px var(--pad) 18px; display: flex; gap: 8px; z-index: 45; }
 .btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; padding: 14px 12px; border-radius: 100px; font-family: var(--font-body); font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; transition: all 200ms; }
 .btn-outline { background: var(--surface); color: var(--accent); border: 1.5px solid var(--accent); }
@@ -131,7 +132,6 @@ body {
 .btn-primary { background: var(--peach); color: var(--ink); border: 1.5px solid var(--peach); box-shadow: 0 8px 20px -8px rgba(229,147,123,.55); }
 .btn-primary:hover { background: var(--peach-deep); border-color: var(--peach-deep); }
 
-/* Demo bar */
 .demo-toolbar { position: fixed; top: 0; left: 0; right: 0; background: var(--ink); z-index: 500; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; color: var(--peach-soft); font-size: 11px; }
 .demo-toolbar b { color: var(--peach); }
 .frame { padding-top: 32px; }
@@ -165,11 +165,16 @@ body {
 
   <a href="klinikler.html" class="back">← Klinikler</a>
 
-  <!-- HERO -->
+  <!-- HERO SLIDER -->
   <div class="hero">
-    <img src="assets/cosmedica_clinic.jpg" alt="Cosmedica kliniği">
+    <div class="hero-track" id="heroTrack">
+      <img src="assets/cosmedica_clinic.jpg" alt="Cosmedica — lounge" onclick="openLb(this.src)">
+      <img src="assets/cosmedica_g2.jpg" alt="Cosmedica — lobi" onclick="openLb(this.src)">
+      <img src="assets/cosmedica_g1.jpg" alt="Cosmedica — tedavi odası" onclick="openLb(this.src)">
+      <img src="assets/cosmedica_g3.jpg" alt="Cosmedica — dış cephe" onclick="openLb(this.src)">
+    </div>
     <span class="hero-verified" title="Doğrulanmış profil — faaliyet izinli, kayıtlı ödeme">✓</span>
-    <a class="hero-google" href="#yorumlar"><svg><use href="#g-logo"/></svg> 4.9 <span class="c">· 1.681</span></a>
+    <div class="hero-dots" id="heroDots"></div>
   </div>
 
   <!-- IDENTITY -->
@@ -186,7 +191,7 @@ body {
   <!-- KONSÜLT -->
   <div class="konsult">
     <div class="k"><div class="t">Online konsültasyon</div><div class="d"><b>Ücretsiz</b> · 30 dk</div></div>
-    <div class="k"><div class="t">Yüz yüze</div><div class="d"><b>Ücretsiz</b> · 30 dk</div></div>
+    <div class="k"><div class="t">Yüz yüze</div><div class="d"><b>500 ₺</b> · 30 dk</div></div>
   </div>
 
   <!-- TABS -->
@@ -195,7 +200,7 @@ body {
     <a class="tab" href="#paketler">Paketler</a>
     <a class="tab" href="#ekip">Ekip</a>
     <a class="tab" href="#olanaklar">Olanaklar</a>
-    <a class="tab" href="#fotograflar">Fotoğraflar</a>
+    <a class="tab" href="#sonuclar">Sonuçlar</a>
     <a class="tab" href="#yorumlar">Yorumlar</a>
   </nav>
 
@@ -205,7 +210,7 @@ body {
     <p class="about">
       Cosmedica, Dr. Levent Acar liderliğinde <b>2007'den</b> bu yana saç ekimi ve plastik cerrahi alanında
       hizmet veren bir klinik. <b>20.000+ işlem</b> gerçekleştirdi; DHI ve Safir FUE tekniklerinde uzmanlaşmış,
-      Dr. Acar formülüyle geliştirilen kendi bakım ürün serisiyle (hairpower) süreci destekliyor.
+      Dr. Acar formülüyle geliştirilen kendi bakım ürün serisiyle süreci destekliyor.
     </p>
     <div class="addr">📍 Levent, İstanbul · Plastik cerrahi & saç ekimi</div>
   </section>
@@ -219,9 +224,7 @@ body {
     </p>
     <div class="pkg-wrap">
       <table class="pkg">
-        <thead>
-          <tr><th></th><th>Standart</th><th class="vip">VIP</th></tr>
-        </thead>
+        <thead><tr><th></th><th>Standart</th><th class="vip">VIP</th></tr></thead>
         <tbody>
           <tr><td class="lbl">Uygulayan</td><td>Klinik doktoru<small>Dr. Acar değil</small></td><td class="vipcol">Dr. Acar<small>tasarım + kanal açma</small></td></tr>
           <tr><td class="lbl">Teknik</td><td>DHI · Safir</td><td class="vipcol">DHI · Safir</td></tr>
@@ -234,7 +237,6 @@ body {
         </tbody>
       </table>
     </div>
-    <p class="pkg-note">ℹ️ Konaklama, transfer ve refakat kalemleri yurt dışı hasta paketlerine özeldir — Türkiye'de yaşayan hasta için değer katmadığından burada gösterilmiyor.</p>
   </section>
 
   <!-- EKİP -->
@@ -257,21 +259,24 @@ body {
     <ul class="facil">
       <li>2007 kuruluş · 20.000+ işlem</li>
       <li>DHI · Safir FUE · Regenera Activa kök hücre</li>
-      <li>Kendi bakım ürün serisi (Dr. Acar formülü · hairpower)</li>
+      <li>Kendi bakım ürün serisi (Dr. Acar formülü)</li>
       <li>Oksijen terapisi & iğnesiz anestezi (Jet Injection)</li>
       <li>10 yıl yazılı garanti · 12 ay bakım–takip</li>
     </ul>
   </section>
 
-  <!-- FOTOĞRAFLAR -->
-  <section class="sec" id="fotograflar">
-    <h3>Fotoğraflar<span class="punct">;</span></h3>
-    <div class="gallery">
-      <img src="assets/cosmedica_g1.jpg" alt="Cosmedica tedavi odası">
-      <img src="assets/cosmedica_g2.jpg" alt="Cosmedica lobi">
-      <img src="assets/cosmedica_g3.jpg" alt="Cosmedica dış cephe">
-    </div>
-    <a class="gallery-all" href="https://cosmedica.com" target="_blank" rel="noopener">Tüm galeriyi gör (cosmedica.com) ↗</a>
+  <!-- SONUÇLAR -->
+  <section class="sec" id="sonuclar">
+    <h3>Sonuçlar<span class="punct">;</span></h3>
+
+    <div class="sub-h">Öncesi / Sonrası</div>
+    <p class="soft-empty">Doğrulanmış öncesi/sonrası görselleri yakında — klinikten gelen gerçek sonuçlarla dolacak.</p>
+
+    <div class="sub-h">Videolar</div>
+    <a class="link-row" href="https://cosmedica.com" target="_blank" rel="noopener">Klinik tanıtım ve sonuç videoları sitesinde ↗</a>
+
+    <div class="sub-h">Hasta deneyimleri</div>
+    <p class="soft-empty">Gün / hafta / ay yolculuk kayıtları yakında.</p>
   </section>
 
   <!-- YORUMLAR -->
@@ -284,7 +289,6 @@ body {
       <br>
       <a class="go" href="https://www.google.com/search?q=Cosmedica+Dr+Acar+yorumlar" target="_blank" rel="noopener">Google'da tüm yorumları oku ↗</a>
     </div>
-    <p class="soft-empty" style="margin-top:14px;">Hasta yolculuğu deneyimleri (gün/hafta/ay) yakında — gerçek veri girildikçe eklenecek.</p>
   </section>
 
 </div>
@@ -295,22 +299,43 @@ body {
   <a class="btn btn-primary" href="#">Fiyat teklifi al</a>
 </div>
 
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lb" onclick="closeLb()">
+  <span class="x">×</span>
+  <img id="lbImg" src="" alt="">
+</div>
+
 <script>
+  // tabs + scrollspy
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
   var secs = tabs.map(function(t){ return document.querySelector(t.getAttribute('href')); });
   tabs.forEach(function(t){ t.addEventListener('click', function(){ tabs.forEach(function(x){ x.classList.remove('active'); }); t.classList.add('active'); }); });
-  // scrollspy
   var ticking = false;
-  function spy() {
-    var y = window.scrollY + 140, best = 0;
+  function spy(){
+    var y = window.scrollY + 150, best = 0;
     secs.forEach(function(s, i){ if (s && s.offsetTop <= y) best = i; });
     tabs.forEach(function(x){ x.classList.remove('active'); });
     tabs[best].classList.add('active');
-    var at = tabs[best];
-    at.parentNode.scrollLeft = at.offsetLeft - 16;
+    tabs[best].parentNode.scrollLeft = tabs[best].offsetLeft - 16;
     ticking = false;
   }
   window.addEventListener('scroll', function(){ if (!ticking) { window.requestAnimationFrame(spy); ticking = true; } });
+
+  // hero slider dots
+  var track = document.getElementById('heroTrack'), dotsBox = document.getElementById('heroDots');
+  var slides = track.querySelectorAll('img');
+  slides.forEach(function(){ dotsBox.appendChild(document.createElement('span')); });
+  function updDots(){
+    var i = Math.round(track.scrollLeft / track.clientWidth);
+    var ds = dotsBox.querySelectorAll('span');
+    ds.forEach(function(s, j){ s.classList.toggle('on', j === i); });
+  }
+  track.addEventListener('scroll', function(){ window.requestAnimationFrame(updDots); });
+  updDots();
+
+  // lightbox
+  function openLb(src){ document.getElementById('lbImg').src = src; document.getElementById('lb').classList.add('open'); }
+  function closeLb(){ document.getElementById('lb').classList.remove('open'); }
 </script>
 
 </body>
