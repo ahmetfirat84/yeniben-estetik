@@ -417,6 +417,8 @@ body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: 
       var big=document.querySelector('.reviews .big');if(big&&p.rating)big.textContent=Number(p.rating).toFixed(1);
       var cnt=document.querySelector('.reviews .cnt');if(cnt&&p.userRatingCount)cnt.innerHTML='<svg><use href="#g-logo"/></svg> '+p.userRatingCount.toLocaleString('tr-TR')+' Google değerlendirmesi';
       var go=document.querySelector('.gmap-go');if(go&&p.userRatingCount)go.textContent="Google'da tüm "+p.userRatingCount.toLocaleString('tr-TR')+' yorumu oku ↗';
+      var idl=document.querySelector('.ident .links a[href="#yorumlar"]');if(idl&&p.rating)idl.innerHTML='<svg style="width:13px;height:13px" viewBox="0 0 24 24"><use href="#g-logo"/></svg> '+Number(p.rating).toFixed(1)+' · '+(p.userRatingCount||0).toLocaleString('tr-TR')+' yorum';
+      document.querySelectorAll('.statstrip .stat').forEach(function(st){if(/Google/.test(st.textContent)&&p.rating)st.querySelector('b').textContent=Number(p.rating).toFixed(1);});
       var note=document.querySelector('.rv-note');if(note)note.textContent='Google değerlendirmelerinden — en güncel yorumlar';
       var rv=p.reviews||[];if(!rv.length)return;
       var list=document.getElementById('reviewList');list.innerHTML='';
