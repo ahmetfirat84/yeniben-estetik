@@ -78,7 +78,8 @@ body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: 
 
 /* DÖKÜLME BÖLGESİ — kafa illüstrasyonu */
 .headpick { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
-.head-svg { display: block; width: 168px; max-width: 60%; margin: 0 auto 4px; }
+.head-svg { display: block; width: 138px; max-width: 55%; margin: 0 auto 6px; }
+.head-cap { fill: var(--muted); font-family: var(--font-body); font-size: 12px; text-anchor: middle; letter-spacing: 1px; text-transform: uppercase; }
 .head-base { fill: var(--surface-2); stroke: var(--line); stroke-width: 2.5; }
 .head-ear { fill: var(--surface-2); stroke: var(--line); stroke-width: 2.5; }
 .zone { fill: var(--accent-mist); stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; cursor: pointer; transition: all 150ms; }
@@ -185,14 +186,16 @@ body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: 
       <div class="field">
         <label>Dökülme bölgen <span class="opt">· kafada işaretle, birden fazla olabilir</span></label>
         <div class="headpick">
-          <svg class="head-svg" viewBox="0 0 220 200">
-            <ellipse class="head-base" cx="112" cy="104" rx="72" ry="82"/>
-            <ellipse class="head-ear" cx="42" cy="118" rx="9" ry="16"/>
-            <path class="zone-nose" d="M40 96 q-12 6 -1 14 q6 3 6 -4z"/>
-            <ellipse class="zone" data-zone="tepe" cx="128" cy="52" rx="46" ry="26"/>
-            <path class="zone" data-zone="on" d="M56 92 q52 -30 104 0 q-52 22 -104 0z"/>
-            <ellipse class="zone zpair" data-zone="sakak" cx="70" cy="70" rx="17" ry="19"/>
-            <ellipse class="zone zpair" data-zone="sakak" cx="176" cy="72" rx="15" ry="18"/>
+          <svg class="head-svg" viewBox="0 0 200 244">
+            <path class="zone-nose" d="M100 22 l-9 15 h18 z"/>
+            <path class="head-base" d="M100 34 C58 34 34 72 34 122 C34 182 62 218 100 218 C138 218 166 182 166 122 C166 72 142 34 100 34 Z"/>
+            <ellipse class="head-ear" cx="30" cy="120" rx="8" ry="15"/>
+            <ellipse class="head-ear" cx="170" cy="120" rx="8" ry="15"/>
+            <text x="100" y="238" class="head-cap">önden</text>
+            <path class="zone" data-zone="on" d="M54 72 Q100 46 146 72 Q100 92 54 72 Z"/>
+            <ellipse class="zone zpair" data-zone="sakak" cx="58" cy="98" rx="15" ry="17"/>
+            <ellipse class="zone zpair" data-zone="sakak" cx="142" cy="98" rx="15" ry="17"/>
+            <ellipse class="zone" data-zone="tepe" cx="100" cy="170" rx="40" ry="36"/>
           </svg>
           <div class="zone-legend">
             <button type="button" class="zchip" data-zone="on">Ön çizgi</button>
@@ -207,10 +210,37 @@ body { font-family: var(--font-body); font-size: 14px; line-height: 1.5; color: 
         <label>Fotoğraflar <span class="opt">· opsiyonel, ama en doğru tahmin için önerilir</span></label>
         <p class="fnote">Saçlı derinin fotoğrafı, kliniğin greft sayısını ve fiyatı doğru tahmin etmesine yardımcı olur. Şu açılardan çek:</p>
         <div class="pg-row">
-          <div class="pg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="13" rx="7" ry="8"/><path d="M12 5v-2M9 3h6"/></svg><span>Üstten</span></div>
-          <div class="pg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="10" r="6"/><path d="M6 9q6-6 12 0"/></svg><span>Önden</span></div>
-          <div class="pg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 4a7 8 0 1 0 0 16"/><path d="M15 20q-2 0 -2-3"/></svg><span>Yandan</span></div>
-          <div class="pg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="12" rx="7" ry="8"/><path d="M12 8v8M9 12h6"/></svg><span>Arkadan</span></div>
+          <div class="pg">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+              <path d="M14 5 l-2.5 3.5 h5 z" fill="currentColor" stroke="none"/>
+              <ellipse cx="14" cy="16.5" rx="8" ry="9.5"/>
+              <path d="M8 13 Q14 9 20 13"/>
+            </svg><span>Üstten</span>
+          </div>
+          <div class="pg">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="14" cy="14" r="9"/>
+              <path d="M6 11.5 Q14 4 22 11.5"/>
+              <circle cx="11" cy="15" r="1" fill="currentColor" stroke="none"/>
+              <circle cx="17" cy="15" r="1" fill="currentColor" stroke="none"/>
+              <path d="M13.5 17.5 h1.5"/>
+            </svg><span>Önden</span>
+          </div>
+          <div class="pg">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 5 C10 5 5 10 5 15 C5 20 9 24 15 24"/>
+              <path d="M18 5 Q22 8 20 12"/>
+              <path d="M20 12 q3 1 0 3"/>
+              <circle cx="11" cy="15" r="1" fill="currentColor" stroke="none"/>
+            </svg><span>Yandan</span>
+          </div>
+          <div class="pg">
+            <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="14" cy="13" r="9"/>
+              <path d="M8 19 Q14 25 20 19"/>
+              <path d="M14 5.5 V15"/>
+            </svg><span>Arkadan</span>
+          </div>
         </div>
         <label class="photo-drop">
           <input type="file" accept="image/*" multiple hidden onchange="photoAdd(this)">
